@@ -3,10 +3,22 @@
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#213e34;font:15px/1.45 system-ui}main{max-width:1300px;margin:auto;padding:26px 4%}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #d5dacd;padding-bottom:19px}strong,h1,h2{font-family:Georgia,serif;font-weight:normal}strong{font-size:29px;font-style:italic}header span{margin-left:auto}button,input,select{font:inherit;color:inherit}button,select,input[type=date]{background:white;border:1px solid #d5dacd;padding:10px 14px;border-radius:12px;cursor:pointer}button:hover{border-color:#50816b;background:#eff5ea}.primary,.primary:hover{color:white;background:#225640}h1{font-size:clamp(30px,4vw,47px);letter-spacing:-1.5px;margin:0 auto 0 0}nav{margin:26px 0 12px}.tag,small,.heads{font-size:11px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase}.tag{color:#a34829}#season{margin:0 0 22px;color:#51665a}.row{display:grid;grid-template-columns:12% 1fr 1.1fr 1.35fr 1.15fr;gap:7px;margin-bottom:7px}.heads div{padding:7px 12px}.day{padding:10px 5px;align-self:center}.day b{display:block;font:27px Georgia}.meal{text-align:left;padding:13px;border:1px solid transparent;line-height:1.3;font-weight:600}.meal span{display:block;font-size:13px;font-weight:400;margin-top:5px;color:#506054}.m0{background:#f4e9cf}.m1{background:#fffefa}.m2{background:#e2eddf}.m3{background:#fae3d6}.weekend{color:#a34829}.empty{align-self:center;text-align:center;color:#898e82}footer{margin:20px 0;color:#55685d;font-size:13px}dialog{border:none;border-radius:22px;width:min(540px,95vw);padding:26px;color:inherit;background:#fffef9;max-height:90dvh}dialog::backdrop{background:#15332888}h2{font-size:31px;line-height:1.1;margin:14px 0}h3{font-size:16px;margin-bottom:8px}.close{margin-left:auto}label,.item{display:flex;gap:10px;align-items:center;border-bottom:1px solid #ebeae0;padding:7px 0}label{cursor:pointer}label b,.item b{margin-left:auto;white-space:nowrap}input[type=checkbox]{accent-color:#225640;width:18px;height:18px}label:has(:checked){opacity:.5;text-decoration:line-through}li{margin-bottom:10px}ol{padding-left:22px}#tools{margin-top:16px}.meal small{display:none}
 @media(max-width:800px){.heads,.empty,header span{display:none}.row{grid-template-columns:1fr 1fr}.day{grid-column:1/-1}.day b{display:inline;margin-left:10px;font-size:20px}.meal small{display:block;margin-bottom:6px;opacity:.7}.row .m3:last-child:nth-child(5){grid-column:auto}.weekend~.m0{grid-column:1/-1}header button{margin-left:auto}h1{width:100%}main{padding:14px 3%}.meal{font-size:14px;padding:10px}nav{gap:5px}input[type=date]{max-width:150px}}
 @media print{body{background:white;font-size:11px}body:has(dialog[open]) main,nav button,nav input,header button,dialog button,#tools{display:none}dialog[open]{position:static;width:100%;max-height:none;overflow:visible;padding:0}dialog::backdrop{background:white}body:has(dialog[open]){overflow:visible}#items{columns:2;column-gap:24px}label,.item{break-inside:avoid;padding:3px}h3{break-after:avoid}.row{break-inside:avoid}.meal{padding:6px}.meal span{font-size:11px}}
-.facts{font:12px/1.6 system-ui;color:#295443}.facts b{font:bold 14px system-ui;display:block}dialog .facts{margin-top:12px;font-size:15px}.day{padding:5px 0}.day .facts b{font:bold 14px system-ui}details{margin:12px 0}summary{cursor:pointer}@media(max-width:800px){.facts b{display:inline!important}}[hidden]{display:none!important}.switch{display:flex;gap:6px;margin-top:16px}.switch [aria-pressed=true]{background:#225640;color:white}.filters{padding:12px;background:#edece2;border-radius:14px}.filters input{background:white;border:1px solid #d5dacd;border-radius:12px;padding:11px;flex:1;min-width:190px;max-width:100%}#annualNote,.rankmeta,.variant{font-size:13px;color:#51665a}#rankings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px}.rankgroup{min-width:0}.rankgroup h2{margin-bottom:5px}.rankmeta{margin-bottom:15px}.rankitem{background:#fffefa;border:1px solid #e6e5db;border-radius:12px;margin:6px 0;padding:12px 14px;break-inside:avoid}.rankitem summary{list-style:none}.rankitem summary::-webkit-details-marker{display:none}.rankhead{display:grid;grid-template-columns:1fr auto;gap:10px;font-weight:600;align-items:center}.rankhead span:first-child:before{content:'＋ ';color:#7a8a78}.rankitem[open] .rankhead span:first-child:before{content:'− '}.ranknum{font:bold 20px Georgia}.track{height:5px;background:#edece2;border-radius:4px;display:block;margin:9px 0}.track i{display:block;border-radius:4px;background:#418366;height:100%}.evening .track i{background:#c96c44}.variant{border-top:1px solid #e6e5db;margin-top:10px;padding-top:10px}.variant button{font-size:12px;padding:5px 7px;margin:4px 4px 0 0}.dist{display:grid;grid-template-columns:repeat(12,1fr);margin:12px 0 4px;gap:2px;text-align:center;font-size:12px}.dist span{background:#eff3ea;padding:5px 0;border-radius:5px}.dist b{display:block} @media print{.switch,.filters,.variant{display:none}#rankings{display:block}.rankitem{padding:4px}.track{display:none}.rankhead{font-size:12px}}</style>
-<main><header><strong>🍅 A tavola</strong><span>Agenda per due</span><button id="shopTop" class="primary" onclick="shop()">Lista della spesa ↗</button></header><div class="switch"><button id="toWeek" aria-pressed="true" onclick="annualView(false)">Settimana</button><button id="toYear" aria-pressed="false" onclick="annualView(true)">Frequenze 2027</button></div><section id="planner">
+.facts{font:12px/1.6 system-ui;color:#295443}.facts b{font:bold 14px system-ui;display:block}dialog .facts{margin-top:12px;font-size:15px}.day{padding:5px 0}.day .facts b{font:bold 14px system-ui}details{margin:12px 0}summary{cursor:pointer}@media(max-width:800px){.facts b{display:inline!important}}[hidden]{display:none!important}.switch{display:flex;gap:6px;margin-top:16px}.switch [aria-pressed=true]{background:#225640;color:white}.filters{padding:12px;background:#edece2;border-radius:14px}.filters input{background:white;border:1px solid #d5dacd;border-radius:12px;padding:11px;flex:1;min-width:190px;max-width:100%}#annualNote,.rankmeta,.variant{font-size:13px;color:#51665a}#rankings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px}.rankgroup{min-width:0}.rankgroup h2{margin-bottom:5px}.rankmeta{margin-bottom:15px}.rankitem{background:#fffefa;border:1px solid #e6e5db;border-radius:12px;margin:6px 0;padding:12px 14px;break-inside:avoid}.rankitem summary{list-style:none}.rankitem summary::-webkit-details-marker{display:none}.rankhead{display:grid;grid-template-columns:1fr auto;gap:10px;font-weight:600;align-items:center}.rankhead span:first-child:before{content:'＋ ';color:#7a8a78}.rankitem[open] .rankhead span:first-child:before{content:'− '}.ranknum{font:bold 20px Georgia}.track{height:5px;background:#edece2;border-radius:4px;display:block;margin:9px 0}.track i{display:block;border-radius:4px;background:#418366;height:100%}.evening .track i{background:#c96c44}.variant{border-top:1px solid #e6e5db;margin-top:10px;padding-top:10px}.variant button{font-size:12px;padding:5px 7px;margin:4px 4px 0 0}.dist{display:grid;grid-template-columns:repeat(12,1fr);margin:12px 0 4px;gap:2px;text-align:center;font-size:12px}.dist span{background:#eff3ea;padding:5px 0;border-radius:5px}.dist b{display:block} @media print{.switch,.filters,.variant{display:none}#rankings{display:block}.rankitem{padding:4px}.track{display:none}.rankhead{font-size:12px}}.switch{flex-wrap:wrap}.switch button{padding:10px 12px}#onlyEdited[aria-pressed=true]{background:#225640;color:white}#foodList h2{font-size:23px;margin-top:24px}.foodrow{width:100%;display:grid;grid-template-columns:minmax(0,1fr) repeat(4,12%) 25px;align-items:center;text-align:right;font-size:15px;gap:4px;padding:12px 10px;margin-bottom:4px;font-variant-numeric:tabular-nums}.foodrow span:first-child{text-align:left;font-weight:600;overflow-wrap:anywhere}.foodrow em{display:block;color:#54685e;font:12px system-ui}.foodrow.edited{background:#e2eddf}.foodrow.legend{background:transparent;font-size:12px;color:#51665a;padding-block:4px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fields label{display:block;border:none;font-size:13px}.fields input{display:block;width:100%;font-size:17px;border-radius:9px;border:1px solid #8a9e8d;margin-top:6px;padding:11px 6px}.energy{padding:12px;background:#e2eddf;border-radius:10px}.over{display:block;color:#973919;font-size:12px;font-weight:600}.foodrow:last-child{margin-bottom:20px}#savedFood{color:#225640}#foods select{max-width:100%}@media(max-width:600px){.foodrow{grid-template-columns:minmax(0,1fr) repeat(4,12%) 10px;gap:3px;padding:10px 6px;font-size:13px}.switch button{padding:9px 7px;font-size:13px}.foodrow.legend{font-size:11px}.filters input{font-size:16px}}
+</style>
+<main><header><strong>🍅 A tavola</strong><span>Agenda per due</span><button id="shopTop" class="primary" onclick="shop()">Lista della spesa ↗</button></header><div class="switch"><button id="toWeek" aria-pressed="true" onclick="annualView(false)">Settimana</button><button id="toYear" aria-pressed="false" onclick="annualView(true)">Frequenze 2027</button><button id="toFoods" aria-pressed="false" onclick="showFoods()">Alimenti</button></div><section id="foods" hidden>
+<nav><h1>Alimenti</h1><span id="foodCount"></span></nav>
+<p>Seleziona un alimento per inserire i valori dell’etichetta. Le modifiche aggiornano le porzioni, i totali e la lista della spesa. Restano in questo browser.</p>
+<div class="line filters">
+<input type="search" id="foodQuery" aria-label="Cerca alimento" placeholder="Cerca un alimento">
+<select id="foodGroup" aria-label="Reparto"><option value="">Tutti i reparti</option></select>
+<button id="onlyEdited" aria-pressed="false" onclick="toggleEdited()">Personalizzati</button>
+</div>
+<p role="status" id="savedFood"></p>
+<div id="foodList"></div>
+</section>
+<section id="planner">
 <nav><h1 id="range"></h1><button aria-label="Settimana precedente" onclick="moveWeek(-7)">←</button><input id="date" type="date" aria-label="Vai alla data"><button aria-label="Settimana successiva" onclick="moveWeek(7)">→</button><button onclick="go(new Date())">Oggi</button></nav>
-<p id="season"></p><details><summary>Stime per persona · 2.200–2.500 kcal · P 135–145 g · G 60–70 g · C a completamento</summary><p>P = proteine, G = grassi, C = carboidrati. Energia stimata con 4 kcal/g per proteine e carboidrati e 9 per i grassi. I valori sono indicativi e arrotondati. Focaccia, piadine, salse e salumi cambiano secondo marca. Le due porzioni sono uguali.</p><div id="dataTable"></div></details><div id="grid"></div>
+<p id="season"></p><details><summary>Stime per persona · 2.200–2.500 kcal · P 135–145 g · G 60–70 g · C a completamento</summary><p>P = proteine, G = grassi, C = carboidrati. Energia stimata con 4 kcal/g per proteine e carboidrati e 9 per i grassi. I valori sono indicativi e arrotondati. Focaccia, piadine, salse e salumi cambiano secondo marca. Le due porzioni sono uguali.</p><button onclick="showFoods()">Modifica i valori degli alimenti</button></details><div id="grid"></div>
 <footer>Seleziona un piatto per aprire la ricetta per due. Pesi a crudo e al netto degli scarti, salvo diversa indicazione. La spesa usa le dosi indicate.<br>Stagionalità indicativa per l’Italia. La disponibilità locale può variare. Per i pranzi in ufficio porta la salsa a parte e usa un contenitore ermetico.<p><button onclick="window.print()">Stampa settimana</button></p></footer></section><section id="annual" hidden>
 <nav><h1>Frequenze 2027</h1><button onclick="window.print()">Stampa riepilogo</button></nav>
 <p>365 pranzi e 365 cene · Dal 1° gennaio al 31 dicembre. Ogni pasto conta una volta per la coppia.</p>
@@ -314,22 +326,24 @@ p.q=240;o.q=am?60:su?200:36
 if(pi&&l.a.some(a=>a.n==='Olio extravergine'))l.a.find(a=>a.n==='Olio extravergine').q+=10;let dayFat=()=>macros(row.slice(0,3).filter(Boolean).flatMap(x=>x.a))[2]
 for(let n of ['Formaggio spalmabile light','Olio extravergine','Arachidi','Salame −20% di grassi','Burro di arachidi','Focaccia semplice','Edamame sgusciati','Olio di sesamo']){
 let t=row.slice(0,3).filter(Boolean).flatMap(x=>x.a).find(t=>t.n===n)
-if(t&&dayFat()>26)t.q=Math.max(Math.round(t.q*.55),Math.floor(t.q-(dayFat()-26)*200/db[n][1]))
+if(t&&db[n][1]>0&&dayFat()>26)t.q=Math.max(Math.round(t.q*.55),Math.floor(t.q-(dayFat()-26)*200/db[n][1]))
 }
 let daytime=dayFat()
 if(!su&&!pi&&!mov)for(let a of d.a.slice(2))if(db[a.n][1]>=10&&a.q>=30&&macros(d.a)[1]+daytime>75)a.q=Math.round(a.q*.5)
 
 let init=macros(row.filter(Boolean).flatMap(x=>x.a)),best=Infinity,save
 let dr=db[r.n],dm=db[m.n],dp=db[p.n],step=r.n==='Patate'?50:10
-let burgerMeal=r.n==='Panini per hamburger',y0=s?55:180,ratio=.11,fr=s?.03:.002,cr=s?.05:.007
+let burgerMeal=r.n==='Panini per hamburger',y0=s?55:180,ratio=db[y.n][0]/100,fr=db[y.n][1]/100,cr=db[y.n][2]/100,fo=db[o.n][1]/100,baseO=o.q/2
 for(let M=-70;M<=(s?125:110);M+=10)for(let R=-4;R<=(burgerMeal?6:9);R++)for(let P=pi?120:mov?85:95;P<=(mov?145:su?150:pi?190:165);P+=5){
 let u=R*step/200,x=(P-120)/100,z=M/100
 let prot=init[1]+u*dr[0]+x*dp[0]+z*dm[0]
-let Y=Math.max(s?40:120,Math.min(s?70:260,Math.round((y0+(140-prot)/ratio)/(s?5:10))*(s?5:10)))
+let Y=!ratio?y0:Math.max(s?40:120,Math.min(s?70:260,Math.round((y0+(140-prot)/ratio)/(s?5:10))*(s?5:10)))
 prot+=(Y-y0)*ratio
-let fat=init[2]+(Y-y0)*fr+u*dr[1]+x*dp[1]+z*dm[1],O=su?Math.max(50,Math.min(190,Math.round(100+(65-fat)/.15))):am?Math.round(30+(65-fat)/.7):Math.max(3,Math.min(48,Math.round(18+65-fat)))
-if(su){fat+=(O-100)*.15;prot+=(O-100)*.02}else if(am){fat+=(O-30)*.7;prot+=(O-30)*.13}else fat+=O-18
-if(!am&&!su){let plus=Math.min(Math.floor(69.9-fat),Math.max(0,Math.ceil((daytime+(Y-y0)*fr+z*dm[1]+u*dr[1])*2+.4-fat)));fat+=plus;O+=plus}let carb=(su?(O-100)*.02:0)+init[3]+u*dr[2]+x*dp[2]+z*dm[2]+(Y-y0)*cr,kcal=4*(prot+carb)+9*fat
+let fat=init[2]+(Y-y0)*fr+u*dr[1]+x*dp[1]+z*dm[1],O=!fo?baseO:Math.max(su?50:am?10:3,Math.min(su?190:am?70:48,Math.round(baseO+(65-fat)/fo)))
+fat+=(O-baseO)*fo
+if(!am&&!su&&fo>0){let plus=Math.min(48-O,Math.floor((69.9-fat)/fo),Math.max(0,Math.ceil(((daytime+(Y-y0)*fr+z*dm[1]+u*dr[1])*2+.4-fat)/fo)));fat+=plus*fo;O+=plus}
+prot+=(O-baseO)*db[o.n][0]/100
+let carb=(O-baseO)*db[o.n][2]/100+init[3]+u*dr[2]+x*dp[2]+z*dm[2]+(Y-y0)*cr,kcal=4*(prot+carb)+9*fat
 let score=1e4*Math.max(0,(daytime+(Y-y0)*fr+z*dm[1]+u*dr[1])*2+.3-fat)+(kcal-2350)**2/3600+(prot-140)**2/6+(fat-65)**2/5+R*R/6+M*M/1100+(P-120)**2/300+(s?(Y-55)**2/500:(Y-175)**2/2500)+1e5*(Math.max(0,Math.abs(prot-140)-4.9,Math.abs(fat-65)-4.9,Math.abs(kcal-2350)-149))
 if(score<best){best=score;save=[Y,O,R,P,M]}}
 let [Y,O,R,P,M]=save;y.q=2*Y;o.q=2*O;r.q+=R*step;p.q=2*P;m.q+=M*2
@@ -416,7 +430,7 @@ $('range').textContent=period;$('date').value=iso(d)
 let produce=new Set()
 week=days.map((day,i)=>{let x=add(start,i);months[x.getMonth()].forEach(n=>produce.add(n));return menu(x,i,w)})
 $('season').textContent='Di stagione  ·  '+[...produce].join(', ')
-$('grid').innerHTML='<div class="row heads"><div>Giorno</div>'+names.map(n=>'<div>'+n+'</div>').join('')+'</div>'+week.map((r,i)=>'<div class="row"><div class="day '+(i>4?'weekend':'')+'">'+days[i]+'<b>'+add(start,i).getDate()+'</b>'+facts(r.filter(Boolean).flatMap(x=>x.a))+'</div>'+r.map((x,j)=>x?'<button class="meal m'+j+'" onclick="recipe('+i+','+j+')"><small>'+names[j]+'</small>'+x.title+'<span>'+x.sub+'</span></button>':'<div class="empty">—</div>').join('')+'</div>').join('')}
+$('grid').innerHTML='<div class="row heads"><div>Giorno</div>'+names.map(n=>'<div>'+n+'</div>').join('')+'</div>'+week.map((r,i)=>'<div class="row"><div class="day '+(i>4?'weekend':'')+'">'+days[i]+'<b>'+add(start,i).getDate()+'</b>'+dayFacts(r.filter(Boolean).flatMap(x=>x.a))+'</div>'+r.map((x,j)=>x?'<button class="meal m'+j+'" onclick="recipe('+i+','+j+')"><small>'+names[j]+'</small>'+x.title+'<span>'+x.sub+'</span></button>':'<div class="empty">—</div>').join('')+'</div>').join('')}
 function moveWeek(n){go(add(start,n))}
 $('date').onchange=e=>{if(e.target.value)go(new Date(e.target.value+'T12:00:00'))}
 function show(t,h){$('type').textContent=t;$('body').innerHTML=h;modal.showModal();modal.scrollTop=0}
@@ -429,7 +443,7 @@ function shop(){let list=totals();show('Spesa per due · '+period,'<h2>Lista del
 function countItems(){$('counter').textContent=document.querySelectorAll('#items input:checked').length+' di '+totals().length+' presi'}
 function resetChecks(){document.querySelectorAll('#items input').forEach(x=>{x.checked=false;check(x.value,false)});countItems()}
 function printList(){modal.close();modal.show();window.print();modal.close();modal.showModal()}
-$('dataTable').innerHTML='Valori usati · P / G / C in grammi per 100 g o per pezzo'+Object.keys(db).sort().map(n=>'<div class="item">'+n+'<b>'+db[n].join(' / ')+'</b></div>').join('')
+
 let yearly
 function collectYear(){
 let data=[]
@@ -448,7 +462,7 @@ if(title.startsWith('Pizza fatta'))base='Pizza fatta in casa';if(title==='Spaghe
 data.push({k,base,full,date,i,search:[base,full,...x.a.map(a=>a.n)].join(' ').toLowerCase()})
 }}
 return data}
-function annualView(on){
+function annualView(on){$('foods').hidden=true;$('toFoods').setAttribute('aria-pressed','false');
 $('planner').hidden=on;$('annual').hidden=!on;$('shopTop').hidden=on
 $('toWeek').setAttribute('aria-pressed',String(!on));$('toYear').setAttribute('aria-pressed',String(on))
 if(on){yearly??=collectYear();renderAnnual()}
@@ -473,6 +487,59 @@ let gap=arr.slice(1).map((a,i)=>Math.round((a.date-arr[i].date)/86400000))
 return '<details class="rankitem"><summary><span class="rankhead"><span>'+name+'</span><span class="ranknum">'+n+'</span></span><span class="track"><i style="width:'+100*n/max+'%"></i></span><span class="rankmeta">'+(n===1?'Una sola volta':(100*n/matches.length).toFixed(1).replace('.',',')+'% · Intervallo minimo '+Math.min(...gap)+' giorni')+(variants.length>1?' · '+variants.length+' varianti':'')+'</span></summary><div class="dist">'+m.map((v,i)=>'<span>'+'GFMAMGLASOND'[i]+'<b>'+(v||'–')+'</b></span>').join('')+'</div>'+variants.map(([title,items])=>'<div class="variant"><b>'+title+' × '+items.length+'</b><br>'+items.map(x=>'<button onclick="openMeal('+Math.round((x.date-new Date(2027,0,0,12))/86400000)+','+k+')">'+x.date.toLocaleDateString('it-IT',{day:'numeric',month:'short'})+'</button>').join('')+'</div>').join('')+'</details>'
 }).join('')||'<p>Nessun piatto trovato.</p>')+'</section>').join('')}
 for(let id of ['kind','groupMode','findMeal'])$(id).oninput=renderAnnual
+const original=Object.fromEntries(Object.entries(db).map(([n,a])=>[n,a.slice()])),foodKeys=Object.keys(db).filter(n=>!['Acqua','Aceto di mele','Fiocchi di avena','Formaggio spalmabile light'].includes(n)).sort((a,b)=>a.localeCompare(b,'it')),foodKey='atavola-macro-v1'
+let foodGroups={},onlyEdited=false,overrides={}
+function unit(n){return ({'Limoni':'1 limone','Uova':'1 uovo','Aglio':'1 spicchio','Peperoncino secco':'1 pezzo','Latte proteico':'100 ml'})[n]||'100 g'}
+function validFood(n,v){return Array.isArray(v)&&v.length===3&&v.every(x=>Number.isFinite(x)&&x>=0&&x<=100)&&(!unit(n).startsWith('100')||v.reduce((a,b)=>a+b,0)<=101)}
+try{
+let personal=JSON.parse(localStorage.getItem(foodKey)||'{}')
+for(let n of foodKeys)if(validFood(n,personal[n]))db[n]=overrides[n]=personal[n]
+}catch{}
+function kcal(v){return 4*v[0]+9*v[1]+4*v[2]}
+function val(x){return Number(x.toFixed(2)).toLocaleString('it-IT')}
+function showFoods(){
+if(!Object.keys(foodGroups).length){
+for(let day=1;day<=365;day++){
+let date=new Date(2027,0,day,12),i=(date.getDay()+6)%7
+for(let d of menu(date,i,weekIndex(add(date,-i)),true).filter(Boolean))for(let item of d.a)foodGroups[item.n]=item.g
+}}
+$('planner').hidden=$('annual').hidden=$('shopTop').hidden=true
+$('foods').hidden=false
+for(let id of ['toWeek','toYear','toFoods'])$(id).setAttribute('aria-pressed',String(id==='toFoods'))
+renderFoods();window.scrollTo(0,0)}
+function toggleEdited(){onlyEdited=!onlyEdited;$('onlyEdited').setAttribute('aria-pressed',String(onlyEdited));renderFoods()}
+function renderFoods(){
+let q=$('foodQuery').value.toLowerCase().trim(),g=$('foodGroup').value
+let keys=foodKeys.filter(n=>(!onlyEdited||overrides[n])&&n.toLowerCase().includes(q)&&(g===''||(foodGroups[n]??4)===Number(g)))
+$('foodCount').textContent=keys.length+' di '+foodKeys.length+' · '+Object.keys(overrides).length+' personalizzati'
+$('foodList').innerHTML=groups.map((label,j)=>{
+let names=keys.filter(n=>(foodGroups[n]??4)===j)
+if(!names.length)return ''
+return '<h2>'+label+'</h2><div class="foodrow legend"><span>Alimento</span><span>kcal</span><span>Prot.</span><span>Grassi</span><span>Carb.</span></div>'+names.map(n=>'<button class="foodrow '+(overrides[n]?'edited':'')+'" onclick="editFood('+foodKeys.indexOf(n)+')"><span>'+n+'<em>'+unit(n)+(overrides[n]?' · modificato':'')+'</em></span><span>'+Math.round(kcal(db[n]))+'</span>'+db[n].map(x=>'<span>'+val(x)+'</span>').join('')+'<span>›</span></button>').join('')
+}).join('')||'<p>Nessun alimento trovato. Prova a cambiare i filtri.</p>'}
+function readFood(idx){
+let v=[0,1,2].map(i=>{let str=$('macro'+i).value.trim().replace(',','.');return /^(?:\d{1,3}(?:\.\d{1,2})?|\.\d{1,2})$/.test(str)?Number(str):NaN})
+let ok=validFood(foodKeys[idx],v)
+$('preview').textContent=ok?val(kcal(v))+' kcal per '+unit(foodKeys[idx]):'Controlla i valori. Usa grammi da 0 a 100, fino a due decimali, e verifica la somma.'
+$('saveMacro').disabled=!ok
+return ok?v:null}
+function editFood(idx){
+let n=foodKeys[idx]
+show('Valori per '+unit(n),'<h2>'+n+'</h2><p>Inserisci i grammi per '+unit(n)+'. Puoi usare la virgola o il punto.</p><form id="editMacro"><div class="fields">'+['Proteine','Grassi','Carboidrati'].map((t,i)=>'<label>'+t+' (g)<input id="macro'+i+'" inputmode="decimal" autocomplete="off" value="'+val(db[n][i])+'"></label>').join('')+'</div><p class="energy" id="preview" aria-live="polite"></p><p>Calorie stimate con 4 kcal/g per proteine e carboidrati e 9 kcal/g per i grassi.</p><p>Valori iniziali · '+original[n].map(val).join(' / ')+' g</p><div class="line"><button class="primary" id="saveMacro">Salva e ricalcola</button><button type="button" id="restoreMacro">Ripristina valori</button></div><p id="storeError" role="alert"></p></form>')
+$('editMacro').oninput=()=>readFood(idx)
+$('restoreMacro').onclick=()=>{original[n].forEach((x,i)=>$('macro'+i).value=val(x));readFood(idx)}
+$('editMacro').onsubmit=e=>{e.preventDefault();let v=readFood(idx);if(!v)return
+let next={...overrides}
+if(v.every((x,i)=>x===original[n][i]))delete next[n];else next[n]=v
+try{localStorage.setItem(foodKey,JSON.stringify(next))}catch{$('storeError').textContent='Il browser blocca il salvataggio locale. Abilita i dati del sito per salvare.';return}
+overrides=next;db[n]=v;modal.close();go(new Date($('date').value+'T12:00:00'));renderFoods()
+$('savedFood').textContent=n+' · '+(next[n]?'Valori salvati':'Valori ripristinati')+'. Settimana aggiornata.'}
+readFood(idx)}
+$('foodGroup').innerHTML+=groups.map((g,i)=>'<option value="'+i+'">'+g+'</option>').join('')
+$('foodQuery').oninput=renderFoods;$('foodGroup').onchange=renderFoods
+function dayFacts(a){let [e,p,f]=macros(a);return facts(a)+(e<2200||e>2500||p<135||p>145||f<60||f>70?'<span class="over">Fuori obiettivo</span>':'')}
+
+
 go(new Date(2027,0,1))
 </script></html>
 
