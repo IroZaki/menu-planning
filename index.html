@@ -1,0 +1,487 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A tavola · Agenda per due</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#213e34;font:15px/1.45 system-ui}main{max-width:1300px;margin:auto;padding:26px 4%}header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #d5dacd;padding-bottom:19px}strong,h1,h2{font-family:Georgia,serif;font-weight:normal}strong{font-size:29px;font-style:italic}header span{margin-left:auto}button,input,select{font:inherit;color:inherit}button,select,input[type=date]{background:white;border:1px solid #d5dacd;padding:10px 14px;border-radius:12px;cursor:pointer}button:hover{border-color:#50816b;background:#eff5ea}.primary,.primary:hover{color:white;background:#225640}h1{font-size:clamp(30px,4vw,47px);letter-spacing:-1.5px;margin:0 auto 0 0}nav{margin:26px 0 12px}.tag,small,.heads{font-size:11px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase}.tag{color:#a34829}#season{margin:0 0 22px;color:#51665a}.row{display:grid;grid-template-columns:12% 1fr 1.1fr 1.35fr 1.15fr;gap:7px;margin-bottom:7px}.heads div{padding:7px 12px}.day{padding:10px 5px;align-self:center}.day b{display:block;font:27px Georgia}.meal{text-align:left;padding:13px;border:1px solid transparent;line-height:1.3;font-weight:600}.meal span{display:block;font-size:13px;font-weight:400;margin-top:5px;color:#506054}.m0{background:#f4e9cf}.m1{background:#fffefa}.m2{background:#e2eddf}.m3{background:#fae3d6}.weekend{color:#a34829}.empty{align-self:center;text-align:center;color:#898e82}footer{margin:20px 0;color:#55685d;font-size:13px}dialog{border:none;border-radius:22px;width:min(540px,95vw);padding:26px;color:inherit;background:#fffef9;max-height:90dvh}dialog::backdrop{background:#15332888}h2{font-size:31px;line-height:1.1;margin:14px 0}h3{font-size:16px;margin-bottom:8px}.close{margin-left:auto}label,.item{display:flex;gap:10px;align-items:center;border-bottom:1px solid #ebeae0;padding:7px 0}label{cursor:pointer}label b,.item b{margin-left:auto;white-space:nowrap}input[type=checkbox]{accent-color:#225640;width:18px;height:18px}label:has(:checked){opacity:.5;text-decoration:line-through}li{margin-bottom:10px}ol{padding-left:22px}#tools{margin-top:16px}.meal small{display:none}
+@media(max-width:800px){.heads,.empty,header span{display:none}.row{grid-template-columns:1fr 1fr}.day{grid-column:1/-1}.day b{display:inline;margin-left:10px;font-size:20px}.meal small{display:block;margin-bottom:6px;opacity:.7}.row .m3:last-child:nth-child(5){grid-column:auto}.weekend~.m0{grid-column:1/-1}header button{margin-left:auto}h1{width:100%}main{padding:14px 3%}.meal{font-size:14px;padding:10px}nav{gap:5px}input[type=date]{max-width:150px}}
+@media print{body{background:white;font-size:11px}body:has(dialog[open]) main,nav button,nav input,header button,dialog button,#tools{display:none}dialog[open]{position:static;width:100%;max-height:none;overflow:visible;padding:0}dialog::backdrop{background:white}body:has(dialog[open]){overflow:visible}#items{columns:2;column-gap:24px}label,.item{break-inside:avoid;padding:3px}h3{break-after:avoid}.row{break-inside:avoid}.meal{padding:6px}.meal span{font-size:11px}}
+.facts{font:12px/1.6 system-ui;color:#295443}.facts b{font:bold 14px system-ui;display:block}dialog .facts{margin-top:12px;font-size:15px}.day{padding:5px 0}.day .facts b{font:bold 14px system-ui}details{margin:12px 0}summary{cursor:pointer}@media(max-width:800px){.facts b{display:inline!important}}[hidden]{display:none!important}.switch{display:flex;gap:6px;margin-top:16px}.switch [aria-pressed=true]{background:#225640;color:white}.filters{padding:12px;background:#edece2;border-radius:14px}.filters input{background:white;border:1px solid #d5dacd;border-radius:12px;padding:11px;flex:1;min-width:190px;max-width:100%}#annualNote,.rankmeta,.variant{font-size:13px;color:#51665a}#rankings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px}.rankgroup{min-width:0}.rankgroup h2{margin-bottom:5px}.rankmeta{margin-bottom:15px}.rankitem{background:#fffefa;border:1px solid #e6e5db;border-radius:12px;margin:6px 0;padding:12px 14px;break-inside:avoid}.rankitem summary{list-style:none}.rankitem summary::-webkit-details-marker{display:none}.rankhead{display:grid;grid-template-columns:1fr auto;gap:10px;font-weight:600;align-items:center}.rankhead span:first-child:before{content:'＋ ';color:#7a8a78}.rankitem[open] .rankhead span:first-child:before{content:'− '}.ranknum{font:bold 20px Georgia}.track{height:5px;background:#edece2;border-radius:4px;display:block;margin:9px 0}.track i{display:block;border-radius:4px;background:#418366;height:100%}.evening .track i{background:#c96c44}.variant{border-top:1px solid #e6e5db;margin-top:10px;padding-top:10px}.variant button{font-size:12px;padding:5px 7px;margin:4px 4px 0 0}.dist{display:grid;grid-template-columns:repeat(12,1fr);margin:12px 0 4px;gap:2px;text-align:center;font-size:12px}.dist span{background:#eff3ea;padding:5px 0;border-radius:5px}.dist b{display:block} @media print{.switch,.filters,.variant{display:none}#rankings{display:block}.rankitem{padding:4px}.track{display:none}.rankhead{font-size:12px}}</style>
+<main><header><strong>🍅 A tavola</strong><span>Agenda per due</span><button id="shopTop" class="primary" onclick="shop()">Lista della spesa ↗</button></header><div class="switch"><button id="toWeek" aria-pressed="true" onclick="annualView(false)">Settimana</button><button id="toYear" aria-pressed="false" onclick="annualView(true)">Frequenze 2027</button></div><section id="planner">
+<nav><h1 id="range"></h1><button aria-label="Settimana precedente" onclick="moveWeek(-7)">←</button><input id="date" type="date" aria-label="Vai alla data"><button aria-label="Settimana successiva" onclick="moveWeek(7)">→</button><button onclick="go(new Date())">Oggi</button></nav>
+<p id="season"></p><details><summary>Stime per persona · 2.200–2.500 kcal · P 135–145 g · G 60–70 g · C a completamento</summary><p>P = proteine, G = grassi, C = carboidrati. Energia stimata con 4 kcal/g per proteine e carboidrati e 9 per i grassi. I valori sono indicativi e arrotondati. Focaccia, piadine, salse e salumi cambiano secondo marca. Le due porzioni sono uguali.</p><div id="dataTable"></div></details><div id="grid"></div>
+<footer>Seleziona un piatto per aprire la ricetta per due. Pesi a crudo e al netto degli scarti, salvo diversa indicazione. La spesa usa le dosi indicate.<br>Stagionalità indicativa per l’Italia. La disponibilità locale può variare. Per i pranzi in ufficio porta la salsa a parte e usa un contenitore ermetico.<p><button onclick="window.print()">Stampa settimana</button></p></footer></section><section id="annual" hidden>
+<nav><h1>Frequenze 2027</h1><button onclick="window.print()">Stampa riepilogo</button></nav>
+<p>365 pranzi e 365 cene · Dal 1° gennaio al 31 dicembre. Ogni pasto conta una volta per la coppia.</p>
+<div class="line filters"><select id="groupMode" aria-label="Raggruppamento"><option value="base">Ricette base</option><option value="full">Varianti separate</option></select><select id="kind" aria-label="Pasto"><option value="">Pranzi e cene</option><option value="0">Pranzi</option><option value="1">Cene</option></select><input id="findMeal" type="search" placeholder="Cerca un piatto o ingrediente" aria-label="Cerca un piatto o ingrediente"><button onclick="resetAnnual()">Azzera filtri</button></div>
+<p id="annualNote"></p>
+<div id="rankings"></div>
+</section></main>
+<dialog id="modal"><div class="line"><small class="tag" id="type"></small><button class="close" aria-label="Chiudi" onclick="modal.close()">✕</button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), modal=$('modal'), names=['Colazione','Merenda','Pranzo','Cena'], days=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica']
+const months=[
+'arance|kiwi|Carote|broccoli|cavolfiore',
+'arance|mele|Carote|cavolfiore|broccoli',
+'kiwi|arance|Carote|spinaci|bietole',
+'fragole|mele|ravanelli|asparagi|spinaci',
+'fragole|nespole|ravanelli|zucchine|asparagi',
+'albicocche|ciliegie|pomodorini|zucchine|peperoni',
+'pesche|albicocche|pomodorini|melanzane|zucchine',
+'pesche|susine|pomodorini|peperoni|melanzane',
+'uva|susine|pomodorini|zucchine|peperoni',
+'pere|mele|Carote|zucca|bietole',
+'mandarini|pere|Carote|broccoli|zucca',
+'arance|mele|Carote|cavolfiore|broccoli'].map(x=>x.split('|'))
+const groups=['Ortofrutta','Carne, pesce e uova','Banco frigo e salumi','Pane, pasta e cereali','Dispensa']
+const I=(n,q,g=0,u='g')=>({n,q,g,u}),oil=q=>I('Olio extravergine',q,4), yogurt=q=>I('Yogurt greco 0%',q,2), egg=q=>I('Uova',q,1,'pz'), whites=q=>I('Albume',q,1), cheese=q=>I('Parmigiano',q,2), dish=(title,sub,a,...steps)=>({title,sub,a,steps})
+function veg(v){return ({broccoli:'Trita i broccoli a impulsi fino a ottenere granelli piccoli come riso. Saltali per 4 minuti con un goccio di acqua e fai asciugare bene.',cavolfiore:'Grattugia finemente il cavolfiore e tostalo in padella per 5–6 minuti, mescolando finché è tenero e asciutto.',bietole:'Taglia le bietole. Stufa le coste per 6 minuti con poca acqua, poi aggiungi le foglie per altri 4.',spinaci:'Fai appassire gli spinaci lavati in padella per 3–4 minuti.',asparagi:'Elimina le basi dure degli asparagi, taglia i gambi e stufali 6 minuti. Unisci le punte per altri 3 minuti.',zucchine:'Taglia le zucchine a mezze lune e saltale in padella antiaderente per 7 minuti.',peperoni:'Pulisci i peperoni e tagliali a strisce. Cuocili coperti con poca acqua per 12 minuti.',melanzane:'Taglia le melanzane a cubetti e cuocile in padella coperta con poca acqua per 15 minuti, finché tenere.',zucca:'Taglia la zucca a dadini e stufala con poca acqua per 15 minuti.'})[v]}
+function menu(d,i,w,quick=false){
+let m=months[d.getMonth()],f=m[(i+w)%2],s=m[2],v=m[3+(i+w)%2],we=i>4
+let b=dish(we?'Pancake proteici':'Caffè e '+f,we?'Caffè, '+f+' e miele':'Frutta fresca di stagione',[I('Caffè macinato',14,4),I(f,400)],'Prepara due caffè, lava la frutta e dividila in due porzioni.')
+if(we){b.a.push(I('Farina di avena',160,3),whites(360),honey(),I('Lievito per dolci',4,4));b.steps.unshift('Mescola la farina e il lievito. Aggiungi gradualmente metà degli albumi e lascia idratare la farina per 5 minuti. Se la base è molto densa, aggiungi poca acqua.','Monta gli albumi rimasti a neve morbida e incorporali delicatamente dal basso verso l’alto. Cuoci piccole porzioni su una padella antiaderente calda a fuoco medio-basso. Gira quando compaiono le bollicine e termina la cottura al centro. Completa con il miele.')}
+let ham=['Speck sgrassato','Crudo sgrassato','Arrosto di pollo','Cotto magro','Salame −20% di grassi'][(w+Math.floor(i/2))%(w%4===0?5:4)]
+let snack=we?null:dish('Focaccia · '+ham,'Spalmabile proteico, glassa e '+s,[I('Focaccia semplice',160,3),I(ham,ham.startsWith('Salame')?40:(ham==='Arrosto di pollo'||ham==='Cotto magro'?180:160),2),I('Philadelphia Protein',110,2),I(s,160),pantry('Glassa balsamica',12)],'Taglia la verdura sottile e tamponala. Taglia la focaccia a metà e apri le due porzioni.','Spalma parte del formaggio, aggiungi le fette di salume e la verdura, poi completa con la glassa a filo. Servi il resto del formaggio come crema per le verdure tenute da parte.')
+let results=[b,snack,newLunch(d,i,w,v,s,m),newDinner(d,i,w,v)];return quick?results:balance(results)}
+const db={}
+function reg(keys,p,f,c){for(let n of keys.split('|'))db[n]=[p,f,c]}
+reg('arance|mandarini|nespole|pesche|albicocche|susine',.8,.2,10)
+reg('kiwi|mele|pere',.5,.3,12)
+reg('uva|ciliegie',.8,.2,15)
+reg('fragole',.9,.4,6)
+reg('ravanelli|pomodorini|zucchine|melanzane|Iceberg',1,.2,3)
+reg('broccoli|spinaci|asparagi|cavolfiore|bietole',2.8,.4,3)
+reg('peperoni|zucca|Cipollotto|Cipolla',1,.2,6)
+reg('Carote',1,.2,8)
+reg('Patate',2,.1,17)
+reg('Yogurt greco 0%',10,0,4)
+reg('Farina di avena|Fiocchi di avena',13,7,63)
+reg('Uova',6.3,5,.4)
+
+reg('Albume',11,.2,.7)
+reg('Caffè macinato',1,0,1)
+reg('Lievito per dolci',0,0,35)
+reg('Focaccia semplice',8,8,50)
+reg('Formaggio spalmabile light',9,11,5)
+reg('Speck sgrassato|Crudo sgrassato',28,6,1)
+reg('Arrosto di pollo|Cotto magro',20,3,2)
+reg('Salame −20% di grassi',25,24,1)
+reg('Glassa balsamica',.5,0,55)
+reg('Riso basmati',8,.8,78)
+reg('Pane',9,2,54)
+reg('Noodles di frumento',12,2,71)
+reg('Piadina di mais',6,7,55)
+reg('Petto di pollo',23.3,.8,0)
+reg('Macinato scelto 5%|Bistecca magra',21.5,5,0)
+reg('Macinato magro 3%|Battuta di manzo magra 3% per tartare',22,3,0)
+reg('Filetto di maiale',22,4,0)
+reg('Merluzzo|Nasello',18,.8,0)
+reg('Filetti di orata',20,6,0)
+reg('Olio extravergine|Olio di sesamo',0,100,0)
+reg('Farina 00',10,1,74)
+reg('Miele',0,0,81)
+reg('Soia a ridotto contenuto di sale',9,0,5)
+reg('Semi di sesamo',18,50,12)
+reg('Erba cipollina',3,.7,2)
+reg('Burro di arachidi|Arachidi',26,50,12)
+reg('Succo di arancia',.7,0,10)
+reg('Zenzero',2,1,16)
+reg('Aceto di riso',0,0,1)
+reg('Aceto balsamico',0,0,17)
+reg('Oyster sauce',2,0,24)
+reg('Gochujang',5,2,43)
+reg('Tabasco',1,0,2)
+reg('Edamame sgusciati',12,5,5)
+reg('Paprika affumicata|Cumino|Origano|Pepe nero|Rosmarino',10,10,35)
+reg('Senape',6,6,6)
+reg('Rigatoni|Spaghetti',13,1.5,72)
+reg('Passata di pomodoro',1.5,.2,4)
+reg('Parmigiano',33,29,0)
+reg('Noci sgusciate',15,65,7)
+reg('Ricotta',9,11,4)
+reg('Gorgonzola',19,28,1)
+reg('Pangrattato',11,4,72)
+reg('Olive denocciolate',1,15,2)
+reg('Capperi',2,.5,2)
+reg('Acciughe sott’olio sgocciolate',29,10,0)
+reg('Limoni',.5,.1,3)
+reg('Aglio',.2,0,1)
+reg('Peperoncino secco',.1,.1,.4)
+reg('Pistacchi sgusciati',21,49,10)
+reg('Stracciatella',12,22,2)
+reg('Pomodori secchi',14,3,44)
+function macros(a){
+let p=0,f=0,c=0
+for(let {n,q} of a){let m=db[n],r=q/(['Uova','Limoni','Aglio','Peperoncino secco'].includes(n)?2:200);p+=m[0]*r;f+=m[1]*r;c+=m[2]*r}
+return [4*p+9*f+4*c,p,f,c]}
+const pantry=(n,q)=>I(n,q,4), rice=()=>I('Riso basmati',220,3), soy=()=>pantry('Soia a ridotto contenuto di sale',26), lemon=()=>I('Limoni',1,0,'pz'),ses=()=>pantry('Olio di sesamo',4),honey=()=>pantry('Miele',24)
+function lunch(i,w,v,s,m){
+let k=i<4?i%2:2+(w+i-4)%3
+let meat=(n,q=400)=>I(n,q,1), side=I(v,360),r='Cuoci il basmati come indicato sulla confezione e sgranalo.',ch=meat('Petto di pollo'),pep=pantry('Pepe nero',1)
+if(k===0){
+let j=i===0?w%3:(w%2?3:(w+1)%3)
+if(i===2&&w%4===0&&w%3===2)return dish('Pollo teriyaki allo zenzero','Basmati e '+v,[ch,rice(),side,oil(10),pantry('Farina 00',26),soy(),honey(),I('Zenzero',12),pantry('Aceto di riso',14),pantry('Semi di sesamo',8)],r+' '+veg(v),'Infarina appena il pollo a bocconcini e doralo con l’olio in due riprese, fino a completa cottura. Togli la carne e tienila in caldo.','Grattugia lo zenzero nel fondo e deglassa con salsa di soia, miele, aceto di riso e 60 ml di acqua. Riduci fino a ottenere bolle fitte, rimetti il pollo e saltalo per glassarlo. Chiudi con sesamo tostato.')
+if(j===3)return dish('Kebab di pollo','Piadina di mais, yogurt e '+s,[ch,I('Piadina di mais',300,3),I('Iceberg',100),I(s,140),I(v,180),yogurt(100),I('Erba cipollina',8),oil(10),pantry('Paprika affumicata',4),pantry('Cumino',2),pantry('Origano',2),I('Aglio',1,0,'spicchi')],veg(v),'Taglia il pollo a striscioline, massaggialo con olio, paprika, cumino e origano. Rosolalo in padella ben calda fino a completa cottura.','Mescola yogurt, aglio grattugiato ed erba cipollina tagliata finissima. Scalda le piadine, farciscile con iceberg, '+s+' a fettine, pollo e salsa. Servi la verdura cotta a parte.')
+let [t,extra,mix,top]=[
+['miele e limone',[honey(),lemon(),ses(),pantry('Semi di sesamo',10),I('Erba cipollina',6)],'miele, succo di limone e olio di sesamo','sesamo tostato ed erba cipollina'],
+['alle arachidi',[pantry('Burro di arachidi',26),ses(),pantry('Arachidi',12)],'burro di arachidi e olio di sesamo','arachidi tritate'],
+['agli agrumi',[I('Succo di arancia',120,4),lemon(),honey(),I('Cipollotto',40)],'succo di arancia, miele e succo di mezzo limone','scorza di limone e cipollotto affettato']][j]
+return dish('Pollo '+t,'Basmati e '+v,[ch,rice(),side,oil(10),pantry('Farina 00',30),soy(),...extra],r+' '+veg(v),'Infarina i bocconcini con 24 g di farina. Falli dorare in padella larga con l’olio extravergine fino a completa cottura.','Sciogli i 6 g di farina rimasti in '+(j===2?'30':'90')+' ml di acqua fredda. Incorpora salsa di soia, '+mix+'.','Versa sul pollo nella stessa padella e fai sobbollire mescolando finché la salsa vela i bocconcini. Finisci con '+top+'.')}
+if(k===1){
+if(i===3&&w%3===0)return dish('Tartare al balsamico','Pane tostato e '+v,[meat('Battuta di manzo magra 3% per tartare'),I('Pane',300,3),oil(14),pantry('Aceto balsamico',20),pep,side],veg(v),'Tosta il pane. Solo al momento di servire, condisci la battuta con olio, pepe e aceto balsamico.','La carne cruda comporta un rischio microbiologico. Per il pranzo da portare in ufficio prepara due hamburger con la stessa carne, cuocili completamente anche al centro e condiscili dopo la cottura.')
+let noodle=i===3,z=m.slice(3).includes('zucchine')?'zucchine':m[3],other=m[3]===z?m[4]:m[3]
+return dish(noodle?'Noodles · manzo in velveting':'Riso saltato piccante',noodle?'Edamame, '+z+' e sesamo':'Manzo, zenzero e '+other,[meat(noodle?'Bistecca magra':'Macinato scelto 5%'),...(noodle?[pantry('Bicarbonato alimentare',1),pantry('Amido di mais',8)]:[]),...(noodle?[I('Noodles di frumento',220,3),I('Edamame sgusciati',80)]:[rice(),I(other,140)]),I(z,180),I('Carote',120),I('Cipollotto',50),I('Zenzero',12),pep,oil(6),ses(),soy(),pantry('Oyster sauce',22),pantry('Aceto di riso',22),gar(),w%2?pantry('Gochujang',16):pantry('Tabasco',4)],noodle?'Taglia la bistecca a strisce sottili controfibra (3 mm). Velveting a bassa dose. Massaggia con 1 g di bicarbonato e 20 ml di acqua. Riposa 15 minuti in frigorifero senza risciacquare. Incorpora 8 g di amido e 10 g della soia prevista. Lascia altri 10 minuti in frigorifero. Intanto cuoci separatamente noodles ed edamame secondo le confezioni. Usa la soia rimasta nella salsa.':r, 'Scalda il wok. Lavora in due riprese e lascia formare la crosta prima di mescolare. Rosola '+(noodle?'gli straccetti':'il trito sgranato fino a completa cottura')+' con olio extravergine, pepe e zenzero. Togli la carne e tienila da parte.', 'Nella stessa padella salta carote a julienne e cipollotto. '+veg(z)+(noodle?' Unisci gli edamame.':' '+veg(other)), 'Emulsiona soia, oyster sauce, aceto di riso, olio di sesamo, aglio grattugiato e salsa piccante con due cucchiai di acqua. Riunisci tutto in padella e salta per un minuto.')
+}
+if(k===2){
+let fish=['Merluzzo','Filetti di orata','Nasello'][Math.floor(w/3)%3]
+if(w%4!==1){
+let [flavor,extras,method]=[
+[' alla ligure',[pantry('Olive denocciolate',32),pantry('Pinoli',8),gar()],'Tosta i pinoli a secco e tienili da parte. Profuma il resto dell’olio con aglio schiacciato. Aggiungi alle patate i filetti, le olive rotte a mano e l’olio aromatico. Distribuisci i pinoli solo al servizio.'],
+null,
+[' in crosta aromatica',[I('Pangrattato',36,3),I('Prezzemolo',12),gar()],'Trita finemente prezzemolo e aglio. Sfrega il trito con il pangrattato e il resto dell’olio. Tampona i filetti, premi la panure sulla superficie e adagiali sulle patate.'],
+[' alla pizzaiola',[passata(200),pantry('Capperi',16),pantry('Origano',2),gar()],'In un padellino profuma il resto dell’olio con aglio, aggiungi passata, origano e capperi dissalati. Riduci per 8 minuti. Disponi i filetti accanto alle patate e velali con la salsa densa.']
+][w%4]
+return dish(fish+flavor,'Patate al rosmarino e '+v,[meat(fish,460),I('Patate',900),side,oil(18),pantry('Rosmarino',4),...extras],veg(v),'Taglia le patate a spicchi e condiscile con metà olio e rosmarino. Inforna a 200 °C per 25 minuti, girandole a metà.',method,'Prosegui in forno per circa 12–18 minuti secondo lo spessore dei filetti, fino a cottura completa.')
+}
+return dish(fish+' al limone','Patate al rosmarino e '+v,[meat(fish,460),I('Patate',900),side,oil(18),lemon(),pantry('Rosmarino',4)],veg(v),'Taglia le patate a spicchi, condiscile con metà olio e rosmarino. Inforna a 200 °C per 25 minuti, girandole a metà.','Aggiungi i filetti con limone e olio rimasto. Prosegui per circa 12–18 minuti secondo lo spessore, finché il pesce è cotto al cuore e le patate sono dorate.')}
+if(k===3)return dish('Filetto miele e senape','Basmati e '+v,[meat('Filetto di maiale'),rice(),side,oil(12),honey(),pantry('Senape',32),pantry('Aceto balsamico',16)],r+' '+veg(v),'Taglia il filetto a medaglioni e rosolali con l’olio su entrambi i lati.','Mescola miele, senape, balsamico e 60 ml di acqua. Versa nella padella e termina la cottura del filetto, girandolo nella glassa.')
+return dish('Frittata alla paprika','Pane tostato e '+v,[egg(4),whites(480),I('Pane',300,3),side,oil(10),pantry('Paprika affumicata',3),I('Erba cipollina',8)],veg(v),'Sbatti le uova con gli albumi, la paprika e l’erba cipollina. Incorpora la verdura.','Versa in una teglia oliata e cuoci a 180 °C per circa 25 minuti, fino a completa cottura al centro. Accompagna con pane tostato.')}
+
+reg('Bicarbonato alimentare',0,0,0)
+reg('Amido di mais',0,0,87)
+reg('Vongole sgusciate surgelate al naturale',12,1.5,3)
+reg('Prezzemolo',3,1,4)
+reg('Guanciale',13,70,0)
+reg('Pecorino romano',26,33,1)
+reg('Sedano',.7,.2,2)
+reg('Concentrato di pomodoro',4,.5,16)
+reg('Tortillas di frumento',8,8,52)
+reg('Piadina romagnola',8,11,52)
+reg('Squacquerone',12,20,3)
+reg('Rucola',2.6,.7,3)
+reg('Fagioli rossi cotti sgocciolati',7,.5,15)
+const passata=q=>I('Passata di pomodoro',q,4),gar=()=>I('Aglio',1,0,'spicchi'),hot=()=>I('Peperoncino secco',1,4,'pz')
+function special(i,w,v,s,m){
+if(i===1&&w%2===0)return dish('Burrito al chili','Manzo, fagioli rossi e yogurt affumicato',[I('Macinato scelto 5%',400,1),I('Tortillas di frumento',200,3),I('Riso basmati',70,3),I('Fagioli rossi cotti sgocciolati',180,4),I('Cipolla',80),passata(200),pantry('Concentrato di pomodoro',24),pantry('Cumino',3),pantry('Paprika affumicata',4),hot(),gar(),yogurt(80),pantry('Paprika affumicata',1),I(s,120),oil(6)],'Cuoci il basmati e sgranalo. Scalda una casseruola larga e rosola la carne in due riprese, lasciando formare la crosta prima di sgranarla. Cuocila completamente e trasferiscila in una ciotola.','Nello stesso fondo aggiungi olio, cipolla e aglio tritati. Fai appassire, poi tosta il concentrato per un minuto. Riserva 1 g di paprika per lo yogurt. Unisci cumino, paprika rimasta e peperoncino per 20 secondi.','Deglassa con 100 ml di acqua. Aggiungi carne, passata e fagioli. Schiacciane un quarto per legare il chili. Fai restringere scoperto 20–25 minuti, finché il ripieno resta compatto.','Condisci lo yogurt con la paprika tenuta da parte e un cucchiaio di acqua. Taglia finemente la verdura cruda. Scalda le tortillas, distribuisci riso, chili e verdura, ripiega i lati e arrotola. Tosta dalla chiusura e porta la crema a parte.')
+if(i===2&&w%4===2)return dish('Piadina romagnola','Pollo al rosmarino, squacquerone e rucola',[I('Petto di pollo',400,1),I('Piadina romagnola',240,3),I('Squacquerone',40,2),I('Rucola',60),I(s,160),pantry('Aceto balsamico',12),pantry('Rosmarino',3),oil(6)],'Apri il petto a libro e rendi uniforme lo spessore. Profuma l’olio con rosmarino tritato. Massaggialo sul pollo e lascia insaporire in frigo per 20 minuti.','Rosola sulla piastra e termina la cottura al cuore. Lascia riposare 3 minuti e affetta di sbieco. Condisci la rucola e la verdura a fettine con il balsamico.','Scalda le piadine su entrambi i lati. Fuori dal fuoco spalma lo squacquerone, aggiungi pollo e rucola e piega a metà. Per l’ufficio tieni la verdura a parte fino al servizio.')
+let l=lunch(i,w,v,s,m)
+if(l.a.some(a=>['broccoli','cavolfiore'].includes(a.n))){
+if(l.title.startsWith('Kebab'))l.steps=l.steps.map(t=>t.replace('Servi la verdura cotta a parte.','Incorpora il trito cotto e raffreddato nella salsa prima di farcire.'))
+else if(l.a.some(a=>a.n==='Patate'))l.steps.push('Schiaccia metà delle patate arrosto con il trito di verdura e un cucchiaio di acqua calda. Usa la crema rustica come base per i filetti e completa con gli spicchi croccanti.')
+else if(l.title.startsWith('Tartare'))l.steps.push('Frulla il trito cotto con un cucchiaio di acqua calda e parte dell’olio previsto. Spalma la crema sul pane tostato.')
+else if(l.a.some(a=>a.n==='Riso basmati'))l.steps.push('Mescola il trito fine direttamente al riso caldo prima di impiattare, così si distribuisce fra i chicchi.')
+}
+return l}
+function favorites(j,w){
+let sp=I('Spaghetti',240,3),p=I('Rigatoni',240,3),pars=I('Prezzemolo',12),pec=I('Pecorino romano',36,2)
+if(j===0)return dish('Spaghetti alle vongole','Fondo all’aglio e prezzemolo',[sp,oil(36),I('Vongole sgusciate surgelate al naturale',240,1),gar(),pars],'Separa i gambi del prezzemolo dalle foglie. Scalda dolcemente metà olio con i gambi e l’aglio schiacciato, senza farlo colorire. Rimuovi gli aromi.','Cuoci le vongole nel fondo seguendo le istruzioni della confezione. Tienile da parte coperte e filtra il fondo con un colino fine.','Cuoci gli spaghetti in acqua poco salata. Trasferiscili nella padella con il fondo due minuti prima della fine e completa la cottura con poca acqua amidacea per volta.','Riunisci le vongole e spegni. Salta energicamente con il resto dell’olio a filo e le foglie tritate fino a ottenere una crema lucida. Le dosi si riferiscono alla polpa senza gusci.')
+if(j===3)return dish('Spaghetti aglio, olio e peperoncino','Aglio dorato e olio in emulsione',[sp,oil(36),I('Aglio',3,0,'spicchi'),hot(),pars],'Affetta due spicchi sottilissimi e schiaccia il terzo. Parti a freddo con metà olio e l’aglio. Appena le lamelle sono bionde, scolale e togli lo spicchio intero.','A fiamma spenta profuma l’olio con il peperoncino sbriciolato. Cuoci gli spaghetti in poca acqua per concentrare l’amido.','Trasferisci la pasta tre minuti prima del termine nella padella intiepidita. Finisci la cottura mescolando e aggiungendo poca acqua di pasta alla volta. Fuori dal fuoco emulsiona con il resto dell’olio. Completa con prezzemolo e chips di aglio.')
+if(j===2&&w%2===0)return dish('Rigatoni all’amatriciana','Guanciale croccante e pecorino',[p,I('Guanciale',72,2),I('Pomodori pelati',360,4),pec,hot()],'Taglia il guanciale a listarelle spesse. Parti dalla padella fredda e lascialo sudare a fuoco dolce per 8–10 minuti. Quando è croccante, scolalo e conserva il grasso in padella.','Profuma il fondo con il peperoncino e aggiungi i pelati schiacciati. Cuoci per 15 minuti. Rimetti nel sugo metà guanciale.','Scola i rigatoni al dente e saltali nel sugo. Spegni, attendi qualche istante e incorpora il pecorino grattugiato con poca acqua di pasta. Finisci con il guanciale croccante.')
+if(j===2)return dish('Rigatoni al ragù leggero','Manzo magro e soffritto lento',[p,oil(36),I('Macinato scelto 5%',200,1),I('Carote',60),I('Sedano',40),I('Cipolla',70),pantry('Concentrato di pomodoro',30),passata(300),cheese(32)],'Taglia sedano, carota e cipolla a dadini di 3 mm. Falli appassire per 12 minuti in metà olio con un cucchiaio di acqua, senza bruciare gli spigoli.','In una padella molto calda rosola il trito con il resto dell’olio. Lascialo dorare prima di sgranarlo. Fai scurire il concentrato sul fondo per un minuto, poi deglassa con 150 ml di acqua raschiando i succhi.','Riunisci carne, soffritto e passata. Cuoci a leggerissimo bollore per 60–75 minuti con il coperchio socchiuso. Aggiungi acqua se serve.','Scola i rigatoni due minuti prima e termina nel ragù con acqua di pasta. Spegni e manteca con il parmigiano.')
+}
+reg('Pomodori pelati',1.3,.2,4)
+
+reg('Tonno al naturale sgocciolato',25,1,0)
+reg('Tonno sott’olio sgocciolato',25,10,0)
+reg('Filetto di tonno fresco',23,5,0)
+reg('Cipolla rossa',1,.2,7)
+reg('Fagiolini',2,.2,4)
+reg('Cannellini cotti sgocciolati',7,.5,14)
+reg('Olive taggiasche denocciolate',1,15,2)
+function tunaLunch(w,v,month){
+let onion=I('Cipolla rossa',100),ton=pantry('Tonno al naturale sgocciolato',320),bals=pantry('Aceto balsamico',18)
+if(w%14===4){
+let fresh=I('Filetto di tonno fresco',320,1),base=[fresh,rice(),soy(),I('Zenzero',10),pantry('Aceto di riso',16),oil(8),I('Carote',120),I(v,240)]
+let start='Cuoci il basmati e sgranalo. Taglia le carote a julienne. '+veg(v)+' Taglia il filetto a cubi regolari e rosolalo con l’olio in una padella molto calda fino a cottura completa. Tienilo da parte.'
+if(w%28===4)return dish('Poké con filetto di tonno','Edamame e yogurt piccante',[...base,I('Edamame sgusciati',100),yogurt(80),pantry('Gochujang',12)],start,'Cuoci gli edamame secondo la confezione. Mescola la soia con aceto e zenzero grattugiato e usala per condire il riso con la verdura cotta.','Lavora lo yogurt con il gochujang e poca acqua fredda. Distribuisci sulla base di riso il tonno, le carote e gli edamame. Porta la salsa a parte.')
+return dish('Riso saltato con filetto di tonno','Uova, zenzero e salsa di soia',[...base,egg(2),ses(),I('Cipollotto',50)],start,'Nella stessa padella salta il bianco del cipollotto con zenzero e carote. Sposta tutto sul bordo e strapazza le uova al centro fino a cottura completa.','Unisci il riso e la verdura cotta. Lascia tostare per un minuto, poi versa soia e aceto sul bordo caldo. Aggiungi il tonno e finisci con olio di sesamo e parte verde del cipollotto.')
+}
+if(month>=4&&month<=8)return dish('Insalata di patate e tonno','Fagiolini, cipolla rossa e senape',[ton,I('Patate',900),I('Fagiolini',320),onion,bals,pantry('Senape',22),oil(14),I('Prezzemolo',10)],'Affetta la cipolla a velo e lasciala 15 minuti nel balsamico con un cucchiaio di acqua. Cuoci le patate a cubi partendo da acqua fredda finché tenere ma compatte.','Spunta i fagiolini e lessali per 6–8 minuti, poi raffreddali e asciugali. Scola la cipolla e monta il liquido di marinatura con senape e olio.','Condisci le patate ancora tiepide con metà emulsione. Aggiungi i fagiolini, la cipolla, il prezzemolo e il tonno ben scolato a falde. Completa con il resto del condimento.')
+return dish('Piadina al tonno','Cannellini, rucola e cipolla caramellata',[ton,I('Piadina romagnola',240,3),pantry('Cannellini cotti sgocciolati',200),I('Rucola',60),onion,bals,pantry('Miele',14),oil(6),pantry('Rosmarino',2)],'Affetta la cipolla sottile e falla appassire con metà olio per 15–20 minuti, bagnandola con poca acqua. Quando prende colore aggiungi miele e balsamico e lascia restringere fino a ottenere una glassa.','Scalda i cannellini con rosmarino e tre cucchiai di acqua. Elimina il rosmarino e frulla con l’olio rimasto fino a ottenere una crema densa.','Scalda le piadine su entrambi i lati, spalma la crema e distribuisci tonno ben scolato, cipolla e rucola. Per l’ufficio tieni la rucola separata fino al pranzo.')
+}
+function tunaDinner(w,month){
+let j=(month>=5&&month<=8?2:0)+Math.floor(w/2)%2
+let a=[I(j===1||j===2?'Rigatoni':'Spaghetti',240,3),oil(36),pantry('Tonno sott’olio sgocciolato',150),gar()],crumb=I('Pangrattato',36,3),cap=pantry('Capperi',18),ol=pantry('Olive taggiasche denocciolate',54)
+let [title,sub,extra,first,second]=[
+['Spaghetti al tonno','Aglio, olio, peperoncino e mollica',[hot(),crumb,I('Prezzemolo',10)],'Tosta la mollica con un terzo dell’olio finché dorata e tienila da parte. Profuma il resto dell’olio a fuoco dolce con aglio schiacciato e peperoncino sbriciolato. Elimina l’aglio.','Finisci di cuocere gli spaghetti nell’olio aromatico con poca acqua amidacea, saltando per legare il fondo. Fuori dal fuoco incorpora il tonno a falde. Completa con prezzemolo e mollica croccante.'],
+['Rigatoni alla puttanesca di tonno','Olive taggiasche, capperi e pomodoro',[passata(320),cap,ol,hot()],'Sciacqua i capperi. Schiacciane metà con la lama del coltello e soffriggili dolcemente in olio con aglio e peperoncino. Aggiungi la passata, le olive spezzate e i capperi rimasti. Fai restringere 12 minuti.','Togli l’aglio e sciogli un terzo del tonno nel sugo per dargli corpo. Manteca i rigatoni nel fondo con poca acqua di pasta e aggiungi a fuoco spento le falde rimaste.'],
+['Rigatoni al tonno','Crema di peperoni arrostiti e olive taggiasche',[I('peperoni',400),ol],'Arrostisci i peperoni tagliati a metà con la pelle verso l’alto a 220 °C per 25–30 minuti. Coprili per 10 minuti e spellali. Frulla la polpa con metà olio e i succhi della teglia.','Profuma l’olio rimasto con l’aglio e le olive, elimina l’aglio e incorpora la crema. Salta i rigatoni con poca acqua di cottura. Unisci il tonno alla fine senza sbriciolarlo.'],
+['Spaghetti al tonno','Pomodorini confit, capperi e pangrattato',[I('pomodorini',360),cap,crumb,pantry('Origano',2)],'Taglia i pomodorini a metà. Disponili con il taglio in alto, aggiungi origano, aglio e metà olio. Cuoci a 140 °C per circa 75 minuti. Elimina l’aglio e conserva il fondo.','Tosta le briciole in poco olio e tienile da parte. Salta i capperi dissalati nell’olio rimasto, aggiungi il fondo e schiaccia metà pomodorini. Manteca gli spaghetti con poca acqua di pasta. Fuori dal fuoco completa con tonno, pomodorini interi rimasti e briciole.']
+][j]
+return dish(title,sub,[...a,...extra],first,'Sgocciola bene il tonno senza usare l’olio della scatola. Cuoci la pasta al dente e conserva una tazza di acqua di cottura.',second)}
+
+reg('Mandorle',21,50,9)
+reg('Provola light',26,10,2)
+reg('Noce moscata',6,36,28)
+reg('Curry dolce',13,14,30)
+reg('Gamberi sgusciati',19,1,1)
+reg('Panini per hamburger',9,5,51)
+reg('Panini per hot dog',9,5,51)
+reg('Würstel di pollo',15,17,3)
+reg('Crauti sgocciolati',1,0,3)
+reg('Jalapeños in salamoia',1,0,4)
+reg('Ketchup',1,0,24)
+reg('Mais per popcorn',11,4,70)
+reg('Mozzarella proteica',24,8,2)
+reg('Lievito di birra secco',40,7,30)
+reg('Sale fino|Acqua',0,0,0)
+reg('Riso per sushi',7,1,79)
+reg('Avocado',2,15,2)
+reg('Salmone fresco',20,13,0)
+reg('Philadelphia Protein',11,3,5)
+reg('Alga nori',38,4,15)
+reg('Zucchero',0,0,100)
+reg('Aceto di mele',0,0,1)
+reg('Maionese',1,75,1)
+reg('Miso chiaro',12,6,24)
+const prawn=q=>I('Gamberi sgusciati',q,1),cheeseLight=q=>I('Provola light',q,2)
+function uova(w,v){
+let flavor=({broccoli:['aglio e peperoncino',gar(),hot()],cavolfiore:['curry dolce',pantry('Curry dolce',3)],spinaci:['noce moscata',pantry('Noce moscata',1)],bietole:['maggiorana',I('Maggiorana',4)],asparagi:['erba cipollina',I('Erba cipollina',8)],zucchine:['basilico',I('Basilico fresco',12)],peperoni:['paprika affumicata',pantry('Paprika affumicata',3)],melanzane:['origano',pantry('Origano',2)],zucca:['salvia',I('Salvia',5)]})[v]
+let [herb,...spices]=flavor,base=[egg(4),whites(400),I('Pane',300,3),oil(8)],type=Math.floor(w/3)%3,extra=[cheeseLight(50),I('Cotto magro',70,2),cheese(24)][type]
+if(w%6===4)return dish('Uova al purgatorio','Pomodoro, peperoncino e pane tostato',[...base,passata(460),gar(),hot(),pantry('Origano',2),cheese(24)],'Scalda l’olio con aglio schiacciato e peperoncino. Versa la passata, unisci origano e fai restringere 12 minuti. Elimina l’aglio.','Incorpora gli albumi al pomodoro in più riprese mescolando a fuoco dolce finché rappresi. Crea quattro incavi e apri un uovo in ciascuno. Copri e porta a cottura completa.','Completa con parmigiano grattugiato e servi con il pane ben tostato per la scarpetta.')
+let ome=w%6===1
+return dish(ome?'Omelette ripiena':'Frittata di verdure',v+', '+herb+' e '+extra.n.toLowerCase(),[...base,I(v,300),...spices,extra],veg(v)+' Trita la verdura cotta a coltello in pezzi di pochi millimetri. Falla asciugare bene in padella, profumala con '+herb+' e lasciala intiepidire.','Sbatti uova e albume senza montare. '+(type===1?'Taglia il cotto a striscioline.':'Grattugia il formaggio.'),ome?'Prepara due omelette, una alla volta. Scalda metà olio in una padella antiaderente e versa metà composto. Porta i bordi verso il centro, poi distribuisci metà verdura e metà farcitura su un lato. Ripiega, copri e termina la cottura a fuoco basso. Ripeti per la seconda.':'Incorpora tutto il trito e la farcitura nelle uova. Versa in una teglia oliata, distribuisci uniformemente le verdure e cuoci a 180 °C per circa 20–25 minuti finché anche il centro è rappreso.','Servi con pane tostato.')}
+function pork(w,v){
+let idx=(w+Math.floor(w/3))%5,carb=(w+Math.floor(w/3))%3
+let [name,ing,finish]=[
+['miele e senape',[honey(),pantry('Senape',32),pantry('Aceto balsamico',16)],'Sciogli il fondo con 60 ml di acqua e balsamico. Abbassa la fiamma e incorpora miele e senape.'],
+['al pepe verde',[pantry('Pepe verde in salamoia',12),yogurt(100),pantry('Senape',16)],'Schiaccia metà dei grani scolati. Deglassa con 50 ml di acqua e pepe. Riduci, spegni e incorpora yogurt e senape senza far bollire.'],
+['alla salvia e balsamico',[I('Salvia',6),pantry('Aceto balsamico',36),I('Cipolla rossa',100)],'Fai appassire cipolla a velo e salvia nel fondo con poca acqua per 8 minuti. Unisci il balsamico e riduci fino a ottenere una glassa.'],
+['al miso e zenzero',[pantry('Miso chiaro',28),I('Zenzero',12),pantry('Aceto di riso',18),honey()],'Grattugia lo zenzero. Sciogli miso e miele con aceto e 50 ml di acqua e fai restringere con lo zenzero in padella.'],
+['alla paprika affumicata',[pantry('Paprika affumicata',3),I('Cipolla',100),passata(180)],'Stufa la cipolla tritata con poca acqua, aggiungi la paprika lontano dal fuoco e poi la passata. Cuoci 8 minuti e frulla la salsa.']][idx]
+return dish('Filetto di maiale '+name,['Basmati','Pane tostato','Patate arrosto'][carb]+' e '+v,[I('Filetto di maiale',400,1),[rice(),I('Pane',300,3),I('Patate',900)][carb],I(v,320),oil(12),...ing],['Cuoci il basmati e sgranalo.','Tosta le fette di pane su una piastra.','Taglia le patate a spicchi e cuocile con metà olio a 210 °C per 35–40 minuti, girandole a metà.'][carb]+' '+veg(v),'Taglia il filetto a medaglioni uniformi e rosolali con l’olio disponibile. Termina la cottura, quindi tienili in caldo.',finish+' Unisci i succhi di riposo e vela i medaglioni con la salsa. '+(['broccoli','cavolfiore'].includes(v)?'Incorpora il trito di verdura nella salsa.':'Servi con la verdura e il contorno previsto.'))}
+reg('Pepe verde in salamoia',3,1,7)
+function burger(s){
+return dish('Hamburger di manzo fatto in casa','Provola light, cipolla caramellata e '+s.toLowerCase(),[I('Macinato magro 3%',350,1),I('Panini per hamburger',240,3),egg(1),cheeseLight(40),I(s,140),I('Cipolla rossa',140),pantry('Aceto balsamico',18),pantry('Paprika affumicata',3),pantry('Cumino',2),pantry('Senape',20),pantry('Ketchup',32),oil(6)],'Affetta la cipolla, stufala con metà olio e poca acqua per 15 minuti. Sfuma con il balsamico e fai caramellare dolcemente.','Amalgama il trito freddo con l’uovo sbattuto, paprika e cumino senza impastare troppo. Forma due dischi e falli assestare in frigorifero per 15 minuti.','Rosola con il resto dell’olio senza schiacciare, girando fino a cottura completa al centro. Sciogli sopra la provola sotto un coperchio.','Tosta il pane dal lato interno. Spalma senape e ketchup e aggiungi hamburger, cipolle e verdura cruda affettata sottile. Per l’ufficio porta le verdure a parte.')}
+function beefRice(v){
+return dish('Straccetti di manzo al sesamo','Riso, '+v+' e glassa al balsamico',[I('Bistecca magra',380,1),rice(),I(v,300),I('Carote',120),I('Zenzero',10),pantry('Bicarbonato alimentare',1),pantry('Amido di mais',8),pantry('Aceto balsamico',26),honey(),soy(),pantry('Semi di sesamo',10),oil(8)],'Affetta la bistecca controfibra a 3 mm. Massaggia con bicarbonato e 20 ml di acqua. Riposa in frigorifero per 15 minuti. Incorpora l’amido e 10 g di salsa di soia, lascia altri 10 minuti al fresco senza risciacquare.','Cuoci il riso. '+veg(v)+' Salta le carote a julienne e mescolale al riso con la verdura tritata.','Scalda il wok e rosola la carne con l’olio in due riprese. Toglila e deglassa con balsamico, zenzero, miele e soia rimasta. Riduci finché la salsa vela il cucchiaio, rimetti gli straccetti e chiudi con sesamo tostato.')}
+function shrimpLunch(v){
+return dish('Gamberi alla piastra','Patate schiacciate, '+v+' e prezzemolo',[prawn(420),I('Patate',900),I(v,300),oil(16),gar(),I('Prezzemolo',12),pantry('Paprika affumicata',3)],'Lessa le patate a cubetti finché tenere. '+veg(v)+' Schiaccia insieme le patate e la verdura tritata con metà olio e poca acqua di cottura.','Tampona i gamberi puliti. Scalda il resto dell’olio con l’aglio, eliminalo e scotta i gamberi in un solo strato girandoli finché completamente cotti e opachi.','Spegni, aggiungi paprika e prezzemolo tritato. Distribuisci i gamberi sulle patate con i succhi della padella.')}
+function movie(){
+return dish('Movie Night · Hot dog e popcorn','Cipolla caramellata, crauti e jalapeños',[I('Panini per hot dog',200,3),oil(20),I('Würstel di pollo',220,1),I('Cipolla rossa',160),pantry('Crauti sgocciolati',140),pantry('Jalapeños in salamoia',30),pantry('Senape',24),pantry('Ketchup',36),pantry('Aceto balsamico',20),pantry('Mais per popcorn',80)],'Affetta la cipolla e falla appassire a fuoco dolce in un terzo dell’olio con un goccio di acqua per 18 minuti. Sfuma con il balsamico e lascia caramellare.','Scola crauti e jalapeños. Cuoci i würstel come indicato sulla confezione e dorali sulla piastra. Tosta i panini aperti e farciscili con würstel, crauti, cipolla, jalapeños, senape e ketchup.','Per il film scalda il resto dell’olio in una pentola larga con tre chicchi di mais. Quando scoppiano, aggiungi il resto in un solo strato, copri e scuoti spesso. Spegni quando gli scoppi si diradano. Dividi i popcorn in due ciotole.')}
+function pizza(month,second,v){
+let j=(month+(second?2:0))%4
+let [name,extras,how]=[
+['margherita',[passata(180),pantry('Origano',2)],'Stendi la passata in uno strato sottile e profuma con origano.'],
+['con verdure arrostite',[I(v,280),passata(140),gar()],veg(v)+' Ripassa la verdura tritata con aglio e poco olio, elimina l’aglio. Stendi la passata e aggiungi la verdura insieme alla mozzarella.'],
+['rossa con olive e capperi',[passata(180),pantry('Olive taggiasche denocciolate',50),pantry('Capperi',16),pantry('Origano',2)],'Stendi la passata. Aggiungi origano, capperi ben dissalati e olive spezzate.'],
+['bianca con patate e rosmarino',[I('Patate',200),pantry('Rosmarino',4)],'Affetta le patate a velo, sbollentale per 2 minuti e asciugale. Disponile sovrapposte sulla base con rosmarino e parte dell’olio.']][j]
+return dish('Pizza fatta in casa '+name,'Mozzarella proteica'+(j===1?' e '+v:''),[I('Farina 00',300,3),oil(30),I('Mozzarella proteica',210,2),pantry('Lievito di birra secco',2),pantry('Sale fino',6),...extras],
+'Per due pizze usa 65 ml di acqua per ogni 100 g di farina indicata. Mescola farina e lievito con quasi tutta l’acqua. Dopo 15 minuti incorpora il sale sciolto nell’acqua rimasta e un terzo dell’olio. Impasta fino a ottenere una massa elastica.',
+'Fai due giri di pieghe a distanza di 20 minuti. Copri e lascia lievitare fino a quasi raddoppiare, circa 2–3 ore a temperatura ambiente. Forma due panetti e lasciali rilassare coperti per circa un’ora.',
+'Scalda il forno statico a 250 °C con una teglia rovesciata per 40 minuti. Scola e taglia la mozzarella. Stendi ogni panetto dal centro verso il bordo. '+how,
+'Cuoci una pizza per volta sulla teglia calda per 5–7 minuti. Distribuisci la mozzarella e completa per altri 3–5 minuti fino a fondo dorato. Usa l’olio rimasto per il condimento.')}
+function sushi(month){
+let salmon=month%2===0
+return dish('Temaki e uramaki fatti in casa',(salmon?'Salmone cotto':'Gamberi')+', avocado e Philadelphia Protein',[I('Riso per sushi',240,3),I('Avocado',200),salmon?I('Salmone fresco',200,1):prawn(220),I('Philadelphia Protein',100,2),pantry('Alga nori',12),pantry('Aceto di riso',42),pantry('Zucchero',16),pantry('Sale fino',3),pantry('Semi di sesamo',salmon?16:24),soy(),pantry('Maionese',salmon?16:48),pantry('Tabasco',3)],
+'Sciacqua il riso finché l’acqua è quasi limpida e cuocilo per assorbimento seguendo la confezione. Sciogli zucchero e sale nell’aceto appena tiepido. Versa sul riso e mescola con tagli di spatola in un vassoio largo, lasciando intiepidire.',
+(salmon?'Cuoci il salmone in padella fino a completa cottura al cuore. Elimina pelle e lische e separalo a falde.':'Lessa i gamberi puliti fino a completa cottura, scolali e asciugali.')+' Mescola la maionese con il Tabasco e distribuiscila in un velo sul pesce. Affetta l’avocado. Taglia a metà quattro fogli di nori. Dividi riso, pesce, crema e avocado tra gli otto mezzi fogli.',
+'Uramaki · Copri la stuoia con pellicola. Con mani umide stendi uno strato sottile di riso su quattro mezzi fogli, cospargi con sesamo e capovolgi. Disponi il ripieno al centro. Arrotola senza inglobare la pellicola e taglia ogni rotolo in 6 pezzi con un coltello umido.',
+'Temaki · Sui quattro mezzi fogli rimasti stendi il riso a sinistra. Disponi il ripieno in diagonale, arrotola a cono e sigilla con un chicco di riso. Servi subito con la soia.')}
+function shrimpPasta(v){
+return dish('Spaghetti ai gamberi','Crema di '+v+' e aglio dolce',[I('Spaghetti',240,3),oil(34),prawn(200),I(v,280),gar(),I('Prezzemolo',10),hot()],veg(v)+' Frulla la verdura con metà olio e acqua calda fino a ottenere una crema liscia. Cuoci gli spaghetti al dente, tenendo da parte acqua di cottura.','Scalda dolcemente l’aglio nel resto dell’olio con il peperoncino. Togli l’aglio e rosola i gamberi ben asciutti fino a cottura completa. Spostali su un piatto.','Deglassa con acqua di pasta, aggiungi la crema e salta gli spaghetti nel fondo. Rimetti i gamberi solo alla fine e distribuisci il prezzemolo.')}
+function newLunch(d,i,w,v,s,m){
+let sat=add(d,5-i)
+if(i>=5&&Math.floor((sat.getDate()-1)/7)===3&&(w+1)%3===0)i=11-i
+let k=i<4?i%2:2+(w+i-4)%3
+if(k===4)return uova(w,v)
+if(k===3)return pork(w,v)
+if(k===2){
+if(w%2===0)return tunaLunch(w,v,d.getMonth())
+if([1,9,15].includes(w%20))return shrimpLunch(v)
+}
+if(i===1&&w%4===1)return burger(s)
+if(i===3&&w%3!==0&&w%2===0)return beefRice(v)
+return special(i,w,v,s,m)}
+function newDinner(d,i,w,v){
+let sat=add(d,5-i),slot=Math.floor((sat.getDate()-1)/7),mo=d.getMonth()
+let tuna=w%2?[0,1,2,3].find(k=>[1,4,5,6].includes((k+w*2)%7)):-1
+if(i===tuna)return tunaDinner(w,mo)
+if(slot<4){
+if(i===5)return slot===1?movie():slot===3?sushi(mo):pizza(mo,slot===2,v)
+let replace=[6,4,3,2,1,0].find(k=>k!==tuna&&[1,4,5,6].includes((k+w*2)%7))
+if([0,2,3].includes((5+w*2)%7)&&i===replace)i=5
+}
+if((i+w*2)%7===2&&w%4===2){
+if(w%8===2)return shrimpPasta(v)
+return dish('Rigatoni alla crema di carote','Rosmarino, ricotta e nocciole',[I('Rigatoni',240,3),oil(36),I('Carote',340),I('Ricotta',140,2),pantry('Nocciole sgusciate',32),pantry('Rosmarino',3)],'Taglia le carote a rondelle, condiscile con metà olio e rosmarino e arrostiscile a 200 °C per 25 minuti, finché tenere.','Cuoci i rigatoni. Elimina il rosmarino e frulla le carote con ricotta e poca acqua di pasta. Tosta a secco le nocciole, poi tritale grossolanamente.','Manteca i rigatoni nella crema con il resto dell’olio e termina con le nocciole.')}
+return pasta(i,w,v,mo)}
+
+function balance(row){
+let [b,s,l,d]=row,y=s?s.a[2]:b.a[3],p=d.a[0],o=d.a[1],r=l.a.find(z=>z.g===3||z.n==='Patate'),m=l.a.find(z=>(z.g===1||z.n.startsWith('Tonno al'))&&z.n!=='Uova')
+
+if(m.n==='Albume')m.q+=140
+if(s){b.a[1].q=l.title.startsWith("Hamburger")?520:440;if(s.a[1].n.startsWith('Salame')){s.a.push(I('Arrosto di pollo',120,2));s.title+=' e pollo'}}
+let am=o.n==='Guanciale',su=o.n==='Avocado',pi=p.n==='Farina 00',mov=p.n==='Panini per hot dog'
+p.q=240;o.q=am?60:su?200:36
+if(pi&&l.a.some(a=>a.n==='Olio extravergine'))l.a.find(a=>a.n==='Olio extravergine').q+=10;let dayFat=()=>macros(row.slice(0,3).filter(Boolean).flatMap(x=>x.a))[2]
+for(let n of ['Formaggio spalmabile light','Olio extravergine','Arachidi','Salame −20% di grassi','Burro di arachidi','Focaccia semplice','Edamame sgusciati','Olio di sesamo']){
+let t=row.slice(0,3).filter(Boolean).flatMap(x=>x.a).find(t=>t.n===n)
+if(t&&dayFat()>26)t.q=Math.max(Math.round(t.q*.55),Math.floor(t.q-(dayFat()-26)*200/db[n][1]))
+}
+let daytime=dayFat()
+if(!su&&!pi&&!mov)for(let a of d.a.slice(2))if(db[a.n][1]>=10&&a.q>=30&&macros(d.a)[1]+daytime>75)a.q=Math.round(a.q*.5)
+
+let init=macros(row.filter(Boolean).flatMap(x=>x.a)),best=Infinity,save
+let dr=db[r.n],dm=db[m.n],dp=db[p.n],step=r.n==='Patate'?50:10
+let burgerMeal=r.n==='Panini per hamburger',y0=s?55:180,ratio=.11,fr=s?.03:.002,cr=s?.05:.007
+for(let M=-70;M<=(s?125:110);M+=10)for(let R=-4;R<=(burgerMeal?6:9);R++)for(let P=pi?120:mov?85:95;P<=(mov?145:su?150:pi?190:165);P+=5){
+let u=R*step/200,x=(P-120)/100,z=M/100
+let prot=init[1]+u*dr[0]+x*dp[0]+z*dm[0]
+let Y=Math.max(s?40:120,Math.min(s?70:260,Math.round((y0+(140-prot)/ratio)/(s?5:10))*(s?5:10)))
+prot+=(Y-y0)*ratio
+let fat=init[2]+(Y-y0)*fr+u*dr[1]+x*dp[1]+z*dm[1],O=su?Math.max(50,Math.min(190,Math.round(100+(65-fat)/.15))):am?Math.round(30+(65-fat)/.7):Math.max(3,Math.min(48,Math.round(18+65-fat)))
+if(su){fat+=(O-100)*.15;prot+=(O-100)*.02}else if(am){fat+=(O-30)*.7;prot+=(O-30)*.13}else fat+=O-18
+if(!am&&!su){let plus=Math.min(Math.floor(69.9-fat),Math.max(0,Math.ceil((daytime+(Y-y0)*fr+z*dm[1]+u*dr[1])*2+.4-fat)));fat+=plus;O+=plus}let carb=(su?(O-100)*.02:0)+init[3]+u*dr[2]+x*dp[2]+z*dm[2]+(Y-y0)*cr,kcal=4*(prot+carb)+9*fat
+let score=1e4*Math.max(0,(daytime+(Y-y0)*fr+z*dm[1]+u*dr[1])*2+.3-fat)+(kcal-2350)**2/3600+(prot-140)**2/6+(fat-65)**2/5+R*R/6+M*M/1100+(P-120)**2/300+(s?(Y-55)**2/500:(Y-175)**2/2500)+1e5*(Math.max(0,Math.abs(prot-140)-4.9,Math.abs(fat-65)-4.9,Math.abs(kcal-2350)-149))
+if(score<best){best=score;save=[Y,O,R,P,M]}}
+let [Y,O,R,P,M]=save;y.q=2*Y;o.q=2*O;r.q+=R*step;p.q=2*P;m.q+=M*2
+return row}
+function facts(a){let [e,p,f,c]=macros(a).map(Math.round);return '<div class="facts"><b>'+e+' kcal</b> · P '+p+' g · G '+f+' g · C '+c+' g</div>'}
+
+reg('Basilico fresco',3.2,.6,2)
+reg('Pinoli',14,68,9)
+reg('Latte proteico',6,.5,5)
+reg('Maggiorana',2,1,5)
+reg('Trenette',13,1.5,72)
+function ligure(w,month){
+let green=month>=4&&month<=8, t=I('Trenette',240,3),nuts=pantry('Noci sgusciate',60)
+if(green&&w%2===0)return dish('Trenette al pesto genovese','Basilico, pinoli e due formaggi',[t,oil(36),I('Basilico fresco',50),pantry('Pinoli',26),gar(),cheese(32),I('Pecorino romano',12,2)],
+'Lava le foglie di basilico e asciugale senza strofinare. Pesta nel mortaio lo spicchio d’aglio con un pizzico di sale grosso. Aggiungi i pinoli e lavora fino a ottenere una pasta liscia.',
+'Unisci il basilico in piccole manciate. Ruota il pestello contro le pareti del mortaio senza battere con forza. Appena le foglie rilasciano un succo verde, amalgama parmigiano e pecorino grattugiati, poi incorpora l’olio a filo.',
+'Cuoci le trenette al dente. Stempera il pesto in una terrina con uno o due cucchiai di acqua di cottura intiepidita e condisci fuori dal fuoco. Evita di scaldare il pesto in padella.')
+if((green?Math.floor(w/2):w)%2===0)return dish('Rigatoni al pesto rosso','Pomodori secchi, noci e parmigiano',[I('Rigatoni',240,3),oil(36),pantry('Pomodori secchi',54),pantry('Noci sgusciate',42),cheese(36),gar()],
+'Copri i pomodori secchi al naturale con acqua calda per 15 minuti. Scolali, tamponali e assaggiali prima di salare l’acqua della pasta.',
+'Tosta le noci a secco per due minuti e lasciale raffreddare. Frullale a impulsi con l’aglio privato del germoglio e i pomodori tritati. Unisci il parmigiano e versa l’olio a filo, lasciando il pesto leggermente granuloso.',
+'Cuoci i rigatoni al dente. Allunga il pesto in una ciotola con poca acqua di cottura alla volta, poi manteca fuori dal fuoco finché il condimento aderisce alle righe della pasta.')
+return dish('Trenette alla salsa di noci','Mollica, latte proteico e maggiorana',[t,oil(36),nuts,I('Pane',40,3),I('Latte proteico',120,2,'ml'),cheese(28),gar(),I('Maggiorana',2)],
+'Usa il peso indicato di sola mollica di pane bianco. Lasciala ammorbidire per 10 minuti nel latte proteico non zuccherato. Strizzala delicatamente e conserva il latte.',
+'Scotta i gherigli per un minuto, scolali e sfregali in un canovaccio per eliminare parte delle pellicine amare. Pesta le noci con un piccolo spicchio di aglio e le foglioline di maggiorana.',
+'Lavora la mollica con il composto di noci e il parmigiano. Incorpora l’olio a filo e poi il latte tenuto da parte, poco per volta. La salsa deve essere vellutata, con una grana appena percepibile.',
+'Cuoci le trenette al dente. Condiscile in una terrina fuori dal fuoco e aggiungi qualche cucchiaio di acqua di cottura se la mollica assorbe troppo liquido.')
+}
+reg('Salvia',4,4,8)
+reg('Nocciole sgusciate',15,61,7)
+reg('Scamorza affumicata',25,24,1)
+function variante(j,w,v,d){
+let base=[d.a[0],oil(36)], cip=I('Cipolla',240)
+let start='Cuoci la pasta al dente mentre prepari il condimento. Conserva una tazza di acqua di cottura.'
+if(j===3&&w%4!==3){
+if(w%2===0)return dish('Spaghetti alle cipolle fondenti','Salvia croccante e pecorino',[...base,cip,I('Salvia',5),I('Pecorino romano',48,2),pantry('Aceto balsamico',14)],'Scalda metà olio e friggi brevemente le foglie di salvia. Scolale su carta. Affetta sottilmente le cipolle, falle appassire nello stesso olio con poca acqua per 25 minuti, poi alza la fiamma e sfuma con il balsamico.',start,'Frulla metà cipolle con poca acqua di pasta e riuniscile alle altre. Salta gli spaghetti nella crema, spegni e manteca con pecorino e olio rimasto. Sbriciola sopra la salvia.')
+return dish('Spaghetti alla ricotta montata','Pepe, maggiorana e mandorle tostate',[...base,I('Ricotta',170,2),pantry('Mandorle',32),I('Maggiorana',4),pantry('Pepe nero',2),cheese(24)],'Tosta le mandorle a secco e tritale al coltello. Pesta la maggiorana con il pepe e metà olio.',start,'Monta la ricotta con parmigiano, olio aromatizzato e poca acqua tiepida. Manteca lontano dal fuoco e completa con le mandorle e il resto dell’olio.')
+}
+if((Math.floor(w/2)+j)%2===0&&!(w%2&&j===5))return
+if(j===1&&w%4!==0)return dish('Spaghetti al burro di nocciole','Salvia e parmigiano',[...base,pantry('Nocciole sgusciate',48),I('Salvia',6),cheese(44)],'Tosta le nocciole in forno a 160 °C per 8 minuti. Tienine da parte un cucchiaio e frulla il resto con metà olio fino a ottenere una pasta liscia.',start,'Scalda la salvia nel resto dell’olio e scolala. Stempera il burro di nocciole con acqua amidacea e olio alla salvia. Manteca fuori dal fuoco con parmigiano e completa con le nocciole spezzate e la salvia.')
+if(j===5)return dish('Spaghetti con '+v,'Scamorza affumicata e briciole all’aglio',[...base,I(v,320),I('Scamorza affumicata',90,2),I('Pangrattato',34,3),gar()],veg(v)+' Frulla la verdura con metà olio e poca acqua calda.',start,'Tosta le briciole nel resto dell’olio profumato con aglio. Elimina lo spicchio. Salta gli spaghetti nella crema di verdura, spegni e unisci la scamorza grattugiata fine in più riprese. Termina con le briciole.')
+if(j===6)return dish('Rigatoni cacio e pepe','Pecorino, parmigiano e pepe tostato',[...base,I('Pecorino romano',50,2),cheese(26),pantry('Pepe nero',3)],start,'Tosta il pepe pestato per 30 secondi e sfuma con un mestolo di acqua di pasta. Finisci di cuocere i rigatoni nel fondo. Lavora i formaggi grattugiati con poca acqua di cottura intiepidita fino a formare una crema.','Spegni e lascia calare il calore. Incorpora la crema e l’olio a filo, mescolando energicamente e regolando la densità con poca acqua.')
+}
+function pasta(i,w,v,month){
+let j=(i+w*2)%7,fav=j===3?ligure(w,month):favorites(j===0&&w%2===0?3:j,w);if(fav)return fav;let shift=[0,2,4][w%3];j=(j+shift)%7;let d=dinner((j+14-(w*2)%7)%7,w,v)
+let alt=variante(j,w,v,d);if(alt)return alt
+if(j===3||j===4||(Math.floor(w/2)+j)%2===0){
+d.steps.unshift(['Lascia caramellare un velo di passata sul fondo prima di aggiungere il resto. Setaccia la ricotta per una crema liscia.','Tosta le noci a secco e raffreddale prima di frullare. Tieni da parte qualche frammento croccante.','Dividi il peperoncino tra infusione iniziale e finitura. Risotta gli ultimi due minuti di pasta direttamente nella passata.','Grattugia solo la parte gialla e massaggiala con l’olio di finitura prima di iniziare. Manteca lontano dalla fiamma.','Tosta le noci e spezzale a mano. Mantieni la crema di gorgonzola sotto il bollore.','Tampona metà dei capperi e rendili croccanti in parte dell’olio. Aggiungili nel piatto.','Tosta le briciole in due granulometrie, poi falle raffreddare su carta. Distribuiscile soltanto al servizio.'][j])
+return d}
+let pist=pantry('Pistacchi sgusciati',38),str=I('Stracciatella',120,2),dry=pantry('Pomodori secchi',40),vv=I(v,320)
+let [t,b,a,h,l]=[
+['al doppio pomodoro','Stracciatella e pomodori secchi',[I('Passata di pomodoro',340,4),dry,str],'Ammolla i pomodori secchi per 10 minuti in acqua calda e tritali. Riduci un terzo della passata in metà olio fino a color mattone.','Aggiungi il resto della passata e il trito. Dopo 8 minuti salta i rigatoni nel sugo. Distribuisci la stracciatella a freddo.'],
+['al pistacchio','Limone e parmigiano',[pist,lemon(),cheese(50)],'Tosta i pistacchi a secco, raffreddali e frullane tre quarti con metà olio, scorza e poca acqua tiepida.','Stempera il parmigiano con acqua di pasta intiepidita. Unisci le due creme fuori dal fuoco e manteca. Rifinisci con granella e qualche goccia di limone.'],
+['con '+v,'Crema affumicata e briciole',[vv,pantry('Paprika affumicata',3),I('Pangrattato',40,3),I('Ricotta',140,2)],veg(v)+' Tosta le briciole con metà olio. Unisci la paprika a fuoco spento.','Frulla due terzi della verdura con ricotta e acqua di pasta. Avvolgi i rigatoni nella crema, poi completa con verdura e briciole.'],
+null,
+null,
+null,
+null
+][j]
+return dish(d.a[0].n+' '+t,b,[d.a[0],oil(36),...a],'Cuoci la pasta al dente mentre prepari il fondo. Conserva una tazza di acqua di cottura e riserva metà olio per emulsionare alla fine.',h,l)}
+
+function dinner(i,w,v){
+let j=(i+w*2)%7,p=['Rigatoni','Spaghetti'][j%2],a=[I(p,200,3),oil(j===4?20:30)]
+let tomato=I('Passata di pomodoro',350,4),garlic=I('Aglio',1,0,'spicchi'),nuts=I('Noci sgusciate',40,4),ric=I('Ricotta',160,2)
+let [t,sub,extra,step]=[
+[' al pomodoro','Pomodoro e ricotta',[tomato,ric,garlic],'Dora l’aglio in metà olio, aggiungi la passata e fai restringere per 12 minuti. Elimina l’aglio. A fuoco spento incorpora la ricotta.'],
+[' al pesto di '+v,'Noci e parmigiano',[I(v,300),nuts,cheese(40)],veg(v)+' Frulla con metà olio, noci, parmigiano e poca acqua di cottura.'],
+[' all’arrabbiata','Aglio e peperoncino',[tomato,garlic,I('Peperoncino secco',1,4,'pz')],'Scalda metà olio con l’aglio e il peperoncino sbriciolato. Unisci la passata e cuoci 15 minuti. Rimuovi l’aglio.'],
+[' al limone','Ricotta e pepe nero',[ric,I('Limoni',1,0,'pz'),I('Pepe nero',1,4),cheese(30)],'Lavora la ricotta con metà olio, la scorza del limone, pepe e parmigiano. Aggiungi poca acqua di cottura per ottenere una crema.'],
+[' con '+v,'Gorgonzola e noci',[I(v,300),I('Gorgonzola',100,2),nuts],veg(v)+' Sciogli il gorgonzola con poca acqua della pasta a fuoco basso. Unisci la verdura, metà olio e le noci tritate.'],
+[' alla puttanesca','Olive e capperi',[tomato,I('Olive denocciolate',70,4),I('Capperi',20,4),I('Acciughe sott’olio sgocciolate',6,4)],'Per insaporire il fondo sciogli un filetto di acciuga in metà olio. Unisci passata, olive e capperi dissalati. Fai sobbollire 12 minuti.'],
+[' con '+v,'Pangrattato croccante e parmigiano',[I(v,320),I('Pangrattato',40,3),cheese(40)],veg(v)+' Tosta il pangrattato con metà olio e tienilo da parte. Schiaccia parte della verdura con il parmigiano e poca acqua di cottura. Completa con le briciole dopo aver condito la pasta.']
+][j]
+return dish(p+t,sub,a.concat(extra),'Porta a bollore una pentola di acqua salata. Organizza la cottura della pasta in modo che sia pronta insieme al sugo. Conserva una tazza di acqua di cottura.',step,'Scola al dente e amalgama con il condimento e l’olio rimasto, aggiungendo poca acqua di cottura se serve.')}
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)
+let start,week,period
+function weekIndex(start){return Math.abs(Math.round((Date.UTC(start.getFullYear(),start.getMonth(),start.getDate())-Date.UTC(2020,0,6))/604800000))}
+function go(d){
+start=add(d,-((d.getDay()+6)%7))
+let w=weekIndex(start)
+
+let fmt=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'long',year:'numeric'})
+period=fmt.formatRange(start,add(start,6))
+$('range').textContent=period;$('date').value=iso(d)
+let produce=new Set()
+week=days.map((day,i)=>{let x=add(start,i);months[x.getMonth()].forEach(n=>produce.add(n));return menu(x,i,w)})
+$('season').textContent='Di stagione  ·  '+[...produce].join(', ')
+$('grid').innerHTML='<div class="row heads"><div>Giorno</div>'+names.map(n=>'<div>'+n+'</div>').join('')+'</div>'+week.map((r,i)=>'<div class="row"><div class="day '+(i>4?'weekend':'')+'">'+days[i]+'<b>'+add(start,i).getDate()+'</b>'+facts(r.filter(Boolean).flatMap(x=>x.a))+'</div>'+r.map((x,j)=>x?'<button class="meal m'+j+'" onclick="recipe('+i+','+j+')"><small>'+names[j]+'</small>'+x.title+'<span>'+x.sub+'</span></button>':'<div class="empty">—</div>').join('')+'</div>').join('')}
+function moveWeek(n){go(add(start,n))}
+$('date').onchange=e=>{if(e.target.value)go(new Date(e.target.value+'T12:00:00'))}
+function show(t,h){$('type').textContent=t;$('body').innerHTML=h;modal.showModal();modal.scrollTop=0}
+const qty=x=>x.q>=1000&&x.u==='g'?(x.q/1000).toLocaleString('it-IT')+' kg':x.q+' '+(x.q===1&&x.u==='spicchi'?'spicchio':x.u)
+function recipe(i,j){let x=week[i][j];show(days[i]+' · '+names[j]+' · 2 persone','<h2>'+x.title+'</h2>'+x.sub+facts(x.a)+'Per persona<h3>Ingredienti per due</h3>'+x.a.map(z=>'<div class="item">'+z.n+'<b>'+qty(z)+'</b></div>').join('')+'<h3>Preparazione</h3><ol>'+x.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><button onclick="shop()">Lista della settimana</button>')}
+function totals(){let all=new Map;for(let x of week.flat().filter(Boolean))for(let z of x.a){if(!all.has(z.n))all.set(z.n,{...z,q:0});all.get(z.n).q+=z.q}return [...all.values()].sort((a,b)=>a.n.localeCompare(b.n,'it'))}
+let memory={}
+function check(n,on){let key='atavola-'+iso(start)+'-'+n;if(on!==undefined)memory[key]=on;try{if(on!==undefined)localStorage.setItem(key,String(on));return localStorage.getItem(key)==='true'}catch{return memory[key]}}
+function shop(){let list=totals();show('Spesa per due · '+period,'<h2>Lista della spesa</h2><p>Quantità nette per 7 giorni. Prevedi un margine per bucce e scarti. Controlla anche il sale in dispensa.</p><div id="items">'+groups.map((g,i)=>'<section><h3>'+g+'</h3>'+list.filter(z=>z.g===i).map(z=>'<label><input type="checkbox" value="'+z.n+'" onchange="check(this.value,this.checked);countItems()" '+(check(z.n)?'checked':'')+'>'+z.n+'<b>'+qty(z)+'</b></label>').join('')+'</section>').join('')+'</div><div class="line" id="tools"><span id="counter"></span><button onclick="resetChecks()">Azzera spunte</button><button onclick="printList()">Stampa lista</button></div>');countItems()}
+function countItems(){$('counter').textContent=document.querySelectorAll('#items input:checked').length+' di '+totals().length+' presi'}
+function resetChecks(){document.querySelectorAll('#items input').forEach(x=>{x.checked=false;check(x.value,false)});countItems()}
+function printList(){modal.close();modal.show();window.print();modal.close();modal.showModal()}
+$('dataTable').innerHTML='Valori usati · P / G / C in grammi per 100 g o per pezzo'+Object.keys(db).sort().map(n=>'<div class="item">'+n+'<b>'+db[n].join(' / ')+'</b></div>').join('')
+let yearly
+function collectYear(){
+let data=[]
+for(let day=1;day<=365;day++){
+let date=new Date(2027,0,day,12),i=(date.getDay()+6)%7,mon=add(date,-i)
+let row=menu(date,i,weekIndex(mon),true)
+for(let k=0;k<2;k++){
+let x=row[k+2],title=x.title,sub=x.sub.replace(/Carote/g,'carote'),base=title
+if(k===1){
+base=title.replace(/^(Spaghetti|Rigatoni) con .+$/,'$1 con verdure').replace(/^Spaghetti al pesto di .+$/,'Spaghetti al pesto di verdure')
+if(/con verdure|al pesto di verdure|al tonno$/.test(base))base+=' · '+sub
+}
+if(base==='Filetto miele e senape')base='Filetto di maiale miele e senape'
+if(base==='Riso saltato piccante')base+=' con manzo'
+if(title.startsWith('Pizza fatta'))base='Pizza fatta in casa';if(title==='Spaghetti ai gamberi')base=title;let full=title+' · '+sub
+data.push({k,base,full,date,i,search:[base,full,...x.a.map(a=>a.n)].join(' ').toLowerCase()})
+}}
+return data}
+function annualView(on){
+$('planner').hidden=on;$('annual').hidden=!on;$('shopTop').hidden=on
+$('toWeek').setAttribute('aria-pressed',String(!on));$('toYear').setAttribute('aria-pressed',String(on))
+if(on){yearly??=collectYear();renderAnnual()}
+window.scrollTo(0,0)}
+function resetAnnual(){$('kind').value='';$('findMeal').value='';$('groupMode').value='base';renderAnnual()}
+function openMeal(day,k){
+let date=new Date(2027,0,day,12)
+go(date);annualView(false);recipe((date.getDay()+6)%7,k+2)}
+function rankData(data,mode){
+let groups=new Map()
+for(let entry of data){let key=entry[mode];if(!groups.has(key))groups.set(key,[]);groups.get(key).push(entry)}
+return Array.from(groups).sort(([a,x],[b,y])=>y.length-x.length||a.localeCompare(b,'it'))}
+function renderAnnual(){
+let query=$('findMeal').value.trim().toLowerCase(),mode=$('groupMode').value,kind=$('kind').value
+$('annualNote').textContent=(mode==='base'?'Le verdure stagionali possono cambiare. I sughi diversi restano separati. ':'Le varianti seguono il titolo e il sottotitolo dell’agenda. ')+(query?'I conteggi includono solo i pasti trovati. ':'')+'Le barre hanno la stessa scala. Apri una riga per vedere i mesi e scegli una data per leggere la ricetta.'
+let lists=[0,1].filter(k=>!kind||k===Number(kind)).map(k=>{let matches=yearly.filter(x=>x.k===k&&x.search.includes(query));return {k,matches,groups:rankData(matches,mode)}})
+let max=Math.max(1,...lists.map(l=>l.groups[0]?.[1].length||0))
+$('rankings').innerHTML=lists.map(({k,matches,groups})=>'<section class="rankgroup '+(k?'evening':'')+'"><h2>'+(k?'Cene':'Pranzi')+'</h2><div class="rankmeta">'+matches.length+' pasti · '+groups.length+(mode==='base'?' ricette':' varianti')+' · In ordine di frequenza</div>'+(groups.map(([name,arr])=>{
+let n=arr.length,variants=rankData(arr,'full'),m=Array(12).fill(0)
+arr.forEach(a=>m[a.date.getMonth()]++)
+let gap=arr.slice(1).map((a,i)=>Math.round((a.date-arr[i].date)/86400000))
+return '<details class="rankitem"><summary><span class="rankhead"><span>'+name+'</span><span class="ranknum">'+n+'</span></span><span class="track"><i style="width:'+100*n/max+'%"></i></span><span class="rankmeta">'+(n===1?'Una sola volta':(100*n/matches.length).toFixed(1).replace('.',',')+'% · Intervallo minimo '+Math.min(...gap)+' giorni')+(variants.length>1?' · '+variants.length+' varianti':'')+'</span></summary><div class="dist">'+m.map((v,i)=>'<span>'+'GFMAMGLASOND'[i]+'<b>'+(v||'–')+'</b></span>').join('')+'</div>'+variants.map(([title,items])=>'<div class="variant"><b>'+title+' × '+items.length+'</b><br>'+items.map(x=>'<button onclick="openMeal('+Math.round((x.date-new Date(2027,0,0,12))/86400000)+','+k+')">'+x.date.toLocaleDateString('it-IT',{day:'numeric',month:'short'})+'</button>').join('')+'</div>').join('')+'</details>'
+}).join('')||'<p>Nessun piatto trovato.</p>')+'</section>').join('')}
+for(let id of ['kind','groupMode','findMeal'])$(id).oninput=renderAnnual
+go(new Date(2027,0,1))
+</script></html>
+
+
+
+
+
+
+
+
+
+
